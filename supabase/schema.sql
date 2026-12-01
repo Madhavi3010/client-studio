@@ -170,3 +170,9 @@ language sql security definer set search_path = public as $$
   update clients set share_insights = on_off where id = my_client()
 $$;
 grant execute on function public.set_share(boolean) to authenticated;
+
+-- ============ Let logged-in users use the tables (rows are still limited by the rules above) ============
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant execute on all functions in schema public to authenticated;
