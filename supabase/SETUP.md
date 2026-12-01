@@ -26,3 +26,6 @@ CSV or Excel, one row per perfume, city and month. Template: `data/sales-upload-
 | Units | 120 | Qty, Quantity, Pcs |
 
 Uploading the same perfume + city + month again replaces the old number.
+
+## Backups
+See `BACKUP.md` for the free weekly encrypted backup (GitHub Action) and how to restore.

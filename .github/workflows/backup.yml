@@ -1,0 +1,52 @@
+name: Weekly database backup
+
+# Every Monday at 02:17 UTC (07:47 in India), plus a "Run workflow" button.
+on:
+  schedule:
+    - cron: "17 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+    steps:
+      - name: Check the two secrets are set
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ] || [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::Add SUPABASE_DB_URL and BACKUP_PASSPHRASE in Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Copy the database (tables, rules and data in the public schema)
+        run: |
+          # pg_dump 18 can read older Supabase servers (15/17).
+          docker run --rm -e PGURL="$SUPABASE_DB_URL" postgres:18 \
+            sh -c 'pg_dump "$PGURL" --schema=public --no-owner --no-privileges' > backup.sql
+          # Drop "CREATE SCHEMA public" so the file restores into an existing database.
+          sed -i '/^CREATE SCHEMA public;$/d' backup.sql
+          lines=$(wc -l < backup.sql)
+          echo "Backup has $lines lines."
+          grep -q "CREATE TABLE public.sales" backup.sql || { echo "::error::Backup looks empty (no sales table)."; exit 1; }
+
+      - name: Encrypt with your passphrase
+        run: |
+          name="client-studio-backup-$(date -u +%Y-%m-%d).sql.gpg"
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 \
+            --symmetric --cipher-algo AES256 -o "$name" backup.sql
+          rm -f backup.sql
+          echo "NAME=$name" >> "$GITHUB_ENV"
+
+      - name: Keep the encrypted file for 90 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: ${{ env.NAME }}
+          retention-days: 90
+          if-no-files-found: error

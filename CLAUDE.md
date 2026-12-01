@@ -63,6 +63,9 @@ Upload history: `loadUploads()` → `UPL` (latest 100). `uplist(false)` = "Your 
 - `trendv(t)` on Sales by region: line chart of monthly units (filters `S.tp` perfume, `S.tc` city), headline latest vs previous month, warning when a month has fewer perfume–city numbers than the previous one, hover tooltips (`.hx` hit areas with `data-tip`, CSS crosshair), "Show as a table". Drawn at the real container width (12px text). `monthSel()` picker (`S.mon`) also on manufacturer Insights.
 - Demo: `demoSeries()` makes 6 months ending this month from the sample units; the live feed and demo uploads write into `SER`.
 
+## Backup
+- `.github/workflows/backup.yml`: Mondays 02:17 UTC + manual. `pg_dump --schema=public` via Docker `postgres:18` using secret `SUPABASE_DB_URL` (Session pooler URI; GitHub runners have no IPv6 for the direct host), removes `CREATE SCHEMA public;`, encrypts with gpg AES256 using secret `BACKUP_PASSPHRASE`, uploads as artifact (90 days). Nothing is committed (public repo). Restore steps in `supabase/BACKUP.md`. Not included: auth users, Storage files.
+
 ## Theming
 CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` on `<html>` (four looks). Mode stored in `localStorage` key `cs-mode` (try/catch). Family colours (`FC`) are the Orion palette. Wheel tints come from `mw()` which mixes toward the surface colour (white in light, dark surface in dark). The map canvas reads CSS variables in `mapInit`, so it re-themes on render.
 
