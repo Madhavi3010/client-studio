@@ -56,6 +56,9 @@ Upload history: `loadUploads()` → `UPL` (latest 100). `uplist(false)` = "Your 
 - Admin tab (`admv`, actions via `aact`): add/rename clients (ids `t<n>` via `nextCl`), add/edit/delete perfumes (form state `ED`, ids via `nextPid`, saved atomically by RPC `admin_save_perfume`; delete cascades sales after a confirm), logins list via RPC `admin_users` with access dropdown `[data-acc]` → RPC `admin_set_access` (can't remove own manufacturer access). Logins themselves are created in the Supabase dashboard (creating users needs the secret key). `ALLC` = all clients, including ones with no perfumes (which `T` skips).
 - Ideas: table `ideas` (kind `request` client→manufacturer, `suggestion` manufacturer→client; `concept` jsonb; status new/in_progress/done/declined). `loadIdeas()` fills `inbox` (suggestions by client) and `reqs` (requests, newest first); `cloudIdea()` inserts; manufacturer changes status via `[data-idst]` select in Compose ideas; clients see "Your requests" with status under New ideas. Clients may only insert `request` rows for their own company with status `new`. Demo mode keeps these in memory.
 
+## Overview card
+- "Sales by family" card on Overview has an **All cities | <selected city>** switch (`S.fsc` 'all'|'city', action `fsc`); in `mapv` `ga`/`gt`/`gw` are the shown family totals, top family and wording. Clicking a bar still filters the map (`S.fam`).
+
 ## Sales over time
 - `trendv(t)` on Sales by region: line chart of monthly units (filters `S.tp` perfume, `S.tc` city), headline latest vs previous month, warning when a month has fewer perfume–city numbers than the previous one, hover tooltips (`.hx` hit areas with `data-tip`, CSS crosshair), "Show as a table". Drawn at the real container width (12px text). `monthSel()` picker (`S.mon`) also on manufacturer Insights.
 - Demo: `demoSeries()` makes 6 months ending this month from the sample units; the live feed and demo uploads write into `SER`.
