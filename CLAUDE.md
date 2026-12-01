@@ -68,7 +68,7 @@ CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` 
 - My fragrances wheel/map (`port`, `pos`) are built from ingredients, not sales. Only bubble sizes follow sales. Weighting by units is an open option.
 
 ## Known issues / backlog
-1. Positioning map labels overlap (Marine Zest / Citrus Bloom).
+1. ~~Positioning map labels overlap~~ fixed: `scat()` places each label at the first free spot around its bubble (real width via `tw()` canvas measure).
 2. Phone width: page ~2 px wider than the screen.
 3. Dark mode only visually checked on: Maison (all 5 tabs), Sage (wheel). Not checked: manufacturer views, zoomed wheel levels, New ideas in dark.
 4. Wheel animation is a close, not frame-exact, copy of Everfumed (inspected from DOM snapshots).
