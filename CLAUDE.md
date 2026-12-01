@@ -76,8 +76,8 @@ CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` 
 
 ## Known issues / backlog
 1. ~~Positioning map labels overlap~~ fixed: `scat()` places each label at the first free spot around its bubble (real width via `tw()` canvas measure).
-2. Phone width: page ~2 px wider than the screen.
-3. Dark mode only visually checked on: Maison (all 5 tabs), Sage (wheel). Not checked: manufacturer views, zoomed wheel levels, New ideas in dark.
+2. ~~Phone width~~ fixed: the My fragrances detail card (`.pdet`) uses `minmax(0,1fr)` on small screens. No overflow at 390px on any view.
+3. ~~Dark mode / contrast checks~~ done (2026-12): every view × Maison/Sage × light/dark × client/manufacturer (incl. zoomed wheel, Admin) passes WCAG AA text contrast. Light-mode tokens were darkened slightly to pass (`--mu`, `--ac`, `--gd`, `--ok`, `--wn`, `--bad`); chart series colours (`--c1..4`, `FC`) unchanged. Heat-map shading is 45% max in dark mode. Text never uses a family colour (use a swatch). The wheel fades non-matching notes to 18% while hovering: that is intended.
 4. Wheel animation is a close, not frame-exact, copy of Everfumed (inspected from DOM snapshots).
 5. No photos or "read the guide" content from Everfumed; demand data is a sample benchmark, not real market data.
 6. Production work: split into modules/components (the user's main stack is Angular 17 + ASP.NET Core + SQL Server), replace sample data with an API, real file parsing/validation, real auth and tenant isolation, and server-side anonymisation for manufacturer insights.
