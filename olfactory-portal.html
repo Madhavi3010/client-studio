@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap"><title>Client Studio: Fragrance Portal</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f0f2f8;--s:#fff;--tx:#1a1f36;--mu:#6b7294;--bd:#e1e5ef;--ac:#6366f1;--acbg:#eef2ff;--gd:#6366f1;--stg:#e8ecf5;--dot:180,186,210;--ok:#22c55e;--okbg:#f0fdf4;--wn:#f59e0b;--wnbg:#fffbeb;--bad:#ef4444;--badbg:#fef2f2;--c1:#6366f1;--c2:#06b6d4;--c3:#ec4899;--c4:#f97316;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 var(--sans)}
+.w{max-width:1360px;margin:0 auto;padding:0 20px 40px}
+.top{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px 24px;padding:18px 0;border-bottom:1px solid var(--bd)}.acts select{max-width:250px}
+.brand b{display:block;font:600 24px/1 var(--serif);letter-spacing:.05em}
+.brand span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd)}
+nav{display:flex;gap:2px;flex-wrap:wrap;grid-column:1/-1;order:3;justify-content:flex-start;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav button{font-size:14px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;padding:10px 14px;color:var(--mu);white-space:nowrap;cursor:pointer;min-height:44px}
+nav button[aria-selected="true"]{color:var(--tx);border-bottom-color:var(--gd);font-weight:500}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}@media (max-width:700px){.top{grid-template-columns:1fr}nav{flex-wrap:nowrap;overflow-x:auto}}
+h1{font:500 clamp(26px,3.2vw,40px)/1.12 var(--serif);margin:0 0 10px}
+h2{font:500 26px/1.2 var(--serif);margin:28px 0 6px}
+h3{font:600 21px/1.25 var(--serif);margin:16px 0 6px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gd);margin:28px 0 8px}
+.lead{font-size:15px;color:var(--mu);margin:0;max-width:60ch}
+.mu{color:var(--mu);font-size:14px}
+select,input,button{font:inherit;color:var(--tx);background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:9px 12px}
+:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
+.pb{background:var(--ac);color:var(--s);border-color:var(--ac);cursor:pointer;font-weight:500;letter-spacing:.04em;min-height:44px;padding:10px 24px;border-radius:999px}
+.bar{margin:12px 0;padding:10px 14px;background:var(--wnbg);color:var(--wn);border-radius:10px;font-size:14px}
+footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--bd)}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:20px}
+.kpi{display:flex;flex-wrap:wrap;gap:28px;justify-content:flex-end}.kpi b{display:block;font:500 28px/1.1 var(--serif)}
+.mapg{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(290px,1fr);gap:20px}
+.stage{position:relative;height:400px;border-radius:16px;overflow:hidden;background:var(--stg);border:1px solid var(--bd)}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.hud{position:absolute;left:14px;top:12px;font-size:13px;color:var(--mu)}.hud select{margin-left:6px;padding:6px 10px}
+.hl{position:absolute;left:14px;bottom:12px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;max-width:72%;color:var(--tx)}
+.hl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.zc{position:absolute;right:14px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zc button{width:40px;height:40px;padding:0;border-radius:50%;cursor:pointer}
+.side,.ins,.cta{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:22px;min-width:0}
+.cta{background:var(--acbg);border-color:transparent}.cta .eyebrow,.side .eyebrow{margin-top:0}
+.zb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:20px}
+@media (max-width:900px){.mapg,.zb,.hero{grid-template-columns:1fr}.kpi{justify-content:flex-start}}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);font-size:15px}th{color:var(--mu);font-weight:500;font-size:13px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--acbg);color:var(--ac)}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.wn{background:var(--wnbg);color:var(--wn)}.chip.bad{background:var(--badbg);color:var(--bad)}
+svg{width:100%;max-width:420px;height:auto;display:block}svg text{fill:var(--mu);font-size:12px}
+.lg{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}.lg i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.ctl{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.ctl label{font-size:14px;color:var(--mu)}.ctl select{margin-left:6px}
+ul.c{list-style:none;padding:0;margin:8px 0}ul.c li{padding:10px 0;border-bottom:1px solid var(--bd);font-size:15px}ul.c li:last-child{border-bottom:0}
+.r{display:flex;gap:8px;align-items:center;margin:6px 0;flex-wrap:wrap}.r b{width:52px;color:var(--mu);font-weight:500;font-size:13px}
+.nt{padding:3px 12px;border-radius:99px;background:var(--acbg);color:var(--ac);font-size:14px}
+.cc{border-left:3px solid var(--gd);background:var(--s);padding:14px 18px;margin:12px 0;border-radius:0 12px 12px 0}.cc h3{margin:0 0 4px}
+.hb{height:8px;background:var(--bd);border-radius:4px;width:120px;overflow:hidden}.hb i{display:block;height:100%;background:var(--ac)}
+.mb{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bt{position:relative;height:10px;background:var(--bd);border-radius:5px}.bt i{display:block;height:100%;border-radius:5px}.bt u{position:absolute;top:-4px;width:2px;height:18px;background:var(--tx)}
+.mb b{text-align:right;font-weight:500}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+.pcard{display:flex;flex-direction:column;gap:5px;text-align:left;border:1px solid var(--bd);background:var(--s);border-radius:14px;padding:14px;font:inherit;color:var(--tx);cursor:pointer;min-height:0;transition:transform .15s,box-shadow .15s}.pcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,31,54,.1)}.pcard[aria-pressed="true"]{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac);background:var(--acbg)}
+.pcard .pn{font:600 16px var(--serif);display:flex;align-items:center;gap:8px}.pcard .pn i{width:10px;height:10px;border-radius:50%}.pcard .pt{font-size:13px;color:var(--mu)}.pcard .pm{font-size:13px}.pcard .pb2{height:5px;border-radius:9px;background:var(--bd);overflow:hidden;margin-top:4px}.pcard .pb2 i{display:block;height:100%;background:var(--ac)}
+.tri .tb{cursor:pointer;transition:filter .2s,transform .2s;transform-box:fill-box;transform-origin:center;outline:none}.tri .tb:hover,.tri .tb.hl,.tri .tb:focus{filter:brightness(1.12) saturate(1.2);transform:scale(1.08)}
+.prow{border-radius:10px;padding:0 8px;margin:0 -8px;transition:background .15s}.prow.hl{background:var(--acbg)}.prow:hover{background:var(--acbg)}
+.pdet{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:20px 24px}.pdet h4{margin:0 0 8px;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ac)}
+@media (max-width:900px){.pdet{grid-template-columns:1fr}}
+.cmpc{border-radius:14px;padding:16px 18px;border:1px solid var(--bd);background:var(--s)}.cmpc b{font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}.cmpc h3{margin:4px 0}.cmpc p{margin:0;font-size:14px}.cmpc.over b{color:var(--wn)}.cmpc.gap{background:var(--acbg);border-color:transparent}.cmpc.gap b{color:var(--ac)}
+.cstat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cstat>div{background:var(--stg);border-radius:12px;padding:10px 12px}.cstat span{display:block;font-size:12px;color:var(--mu)}.cstat b{font:600 22px var(--serif);display:block}.cstat em{font-style:normal;font-size:12px;color:var(--mu)}
+.gd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--s);border:1px solid var(--bd);border-radius:14px;margin:14px 0 6px;overflow:hidden}
+.gd>div{padding:14px 18px;border-right:1px solid var(--bd);font-size:14px;line-height:1.5;color:var(--tx)}.gd>div:last-child{border-right:0}
+.gd>div>b:first-child{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:4px}
+@media (max-width:800px){.gd{grid-template-columns:1fr}.gd>div{border-right:0;border-bottom:1px solid var(--bd)}}
+.pchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.pchips button{border:1px solid var(--bd);background:var(--s);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;color:var(--tx)}.pchips button[aria-pressed="true"]{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cap{font-size:13px;color:var(--mu);margin:6px 0 0;max-width:56ch}
+.heat td.best{box-shadow:inset 0 0 0 2px var(--tx);font-weight:700}.heat td.tt,.heat th.tt{font-weight:600}
+.gapb{display:grid;grid-template-columns:80px 1fr 96px;white-space:nowrap;gap:10px;align-items:center;font-size:14px;margin:6px 0}.gapb .bt{height:10px}
+.stg3{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.stg3 button{flex:1;min-width:150px;text-align:left;border:1px solid var(--bd);background:var(--s);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;color:var(--tx)}.stg3 button span{display:block;font-size:12px;color:var(--mu)}.stg3 button[aria-pressed="true"]{border-color:var(--ac);background:var(--acbg);box-shadow:0 0 0 1px var(--ac)}
+.how{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;font-size:14px;color:var(--mu)}.how span{display:inline-flex;align-items:center;gap:8px}
+.how i{display:inline-block;border-radius:50%;background:var(--gd)}.hl b{font-weight:500;color:var(--mu)}
+.gw{overflow-x:auto;background:linear-gradient(135deg,var(--s) 0%,var(--stg) 100%);border:1px solid var(--bd);border-radius:16px;padding:8px}
+svg.gsvg{max-width:none;min-width:720px;width:100%}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.gl button{border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;background:var(--s)}
+.gl i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.gi{margin:12px 0;padding:14px 18px;background:var(--s);border:1px solid var(--bd);border-left:3px solid var(--gd);border-radius:12px;min-height:56px}
+.hud select+select{margin-left:10px}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;animation:pl 1.6s infinite}.pulse.off{background:var(--mu);animation:none}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.live{margin-top:20px;background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:18px 22px}.lh{display:flex;align-items:center}.live ul.c{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));column-gap:28px}.live ul.c li{padding:8px 0}
+.up{border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0;background:var(--s)}
+.stp{list-style:none;padding:0;margin:8px 0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mu)}.stp .dn{color:var(--ok)}.stp .cur{color:var(--tx);font-weight:500}
+ul.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));column-gap:28px}
+input[type=file]{padding:8px;max-width:100%}input[type=file]::file-selector-button{margin-right:12px;border:0;border-radius:999px;background:var(--ac);color:var(--s);padding:8px 16px;cursor:pointer;font:inherit}
+.ds{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 20px;font-size:13px;color:var(--mu);border-bottom:1px solid var(--bd);background:var(--bg);position:sticky;top:0;z-index:20}
+.ds .chip{cursor:pointer;border:1px solid var(--bd);background:var(--s);color:var(--tx);padding:5px 14px}
+.ds .chip[aria-pressed="true"]{background:var(--ac);color:var(--s);border-color:var(--ac)}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1220;--s:#181c30;--tx:#e8ebf8;--mu:#9aa1c4;--bd:#2a3050;--ac:#818cf8;--acbg:#232850;--gd:#818cf8;--stg:#141829;--dot:120,130,190;--ok:#4ade80;--okbg:#123222;--wn:#fbbf24;--wnbg:#33260a;--bad:#f87171;--badbg:#3a1818;--c1:#818cf8;--c2:#22d3ee;--c3:#f472b6;--c4:#fb923c;--sh:0 8px 28px rgba(0,0,0,.45)}
+:root[data-ui="sage"][data-theme="dark"]{--bg:#0d1713;--s:#15231d;--tx:#e3f1ea;--mu:#8fb2a2;--bd:#264036;--ac:#34d399;--acbg:#153629;--gd:#34d399;--stg:#101c17;--dot:52,211,153;--ok:#34d399;--okbg:#153629;--wn:#fbbf24;--wnbg:#33260a;--bad:#f87171;--badbg:#3a1818;--c1:#34d399;--c2:#fbbf24;--c3:#818cf8;--c4:#f472b6;--sh:0 8px 28px rgba(0,0,0,.5)}
+:root[data-ui="sage"]{--bg:#eff5f2;--s:#fff;--tx:#1a2e26;--mu:#5a7a6e;--bd:#d6e5de;--ac:#059669;--acbg:#ecfdf5;--gd:#059669;--stg:#e4efe9;--dot:5,150,105;--ok:#059669;--okbg:#ecfdf5;--wn:#f59e0b;--wnbg:#fffbeb;--bad:#ef4444;--badbg:#fef2f2;--c1:#059669;--c2:#f59e0b;--c3:#6366f1;--c4:#ec4899;--sh:0 8px 28px rgba(26,46,38,.09)}
+[data-ui="sage"] h1,[data-ui="sage"] h2,[data-ui="sage"] h3,[data-ui="sage"] .brand b,[data-ui="sage"] .kpi b{font-family:var(--sans);font-weight:600;letter-spacing:-.02em}
+[data-ui="sage"] .brand b{font-size:24px}
+[data-ui="sage"] .brand span{color:var(--ac)}
+[data-ui="sage"] .top{background:var(--s);border:0;border-radius:22px;padding:12px 20px;margin-top:14px;box-shadow:var(--sh)}
+[data-ui="sage"] nav button{border:0;border-radius:999px;padding:9px 16px}
+[data-ui="sage"] nav button[aria-selected="true"]{background:var(--ac);color:var(--s)}
+[data-ui="sage"] .side,[data-ui="sage"] .ins,[data-ui="sage"] .live,[data-ui="sage"] .up,[data-ui="sage"] .gi{border:0;border-radius:22px;box-shadow:var(--sh)}
+[data-ui="sage"] .cta{border:0;border-radius:22px}
+[data-ui="sage"] .stage,[data-ui="sage"] .gw{border-radius:22px;box-shadow:var(--sh)}
+[data-ui="sage"] .kpi>div{background:var(--s);padding:12px 20px;border-radius:18px;box-shadow:var(--sh)}
+[data-ui="sage"] .pb{border-radius:14px}
+[data-ui="sage"] .eyebrow{color:var(--ac)}
+
+.mapcol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ostats{display:flex;gap:14px;flex-wrap:wrap}
+.pins{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:16px}
+.pin{position:absolute;transform:translate(-50%,-120%);display:flex;align-items:center;gap:7px;background:var(--s);border:1px solid var(--bd);border-radius:999px;padding:5px 12px 5px 5px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-size:11px;line-height:1.25;white-space:nowrap;color:var(--tx)}
+.pin.below{transform:translate(-50%,20%)}
+.pin i{width:20px;height:20px;border-radius:50%;flex:none}
+.pin b{font-size:13px}
+.ofloat{flex:1;min-width:160px;background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:14px 18px;box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.obars{display:flex;align-items:flex-end;gap:6px;margin-top:8px}.ob{flex:1;min-width:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;text-align:center}.obars .ob i{flex:none;display:block;min-width:0;border-radius:4px 4px 0 0}.ob em{font:600 11px var(--sans);font-style:normal;color:var(--tx);margin-bottom:2px}.ob u{text-decoration:none;font-size:10px;color:var(--mu);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.obars i{flex:1;border-radius:4px 4px 0 0;display:block;min-width:6px}
+@media (max-width:900px){.ostats{flex-direction:column}}
+.gw[data-gz] .ln,.gw[data-gz] .nn,.gw[data-gz] .arcp{opacity:.1;transition:opacity .3s}
+.gw[data-gz="0"] .ln[data-f="0"],.gw[data-gz="0"] .nn[data-f="0"],.gw[data-gz="0"] .arcp[data-f="0"]{opacity:1}
+.gw[data-gz="1"] .ln[data-f="1"],.gw[data-gz="1"] .nn[data-f="1"],.gw[data-gz="1"] .arcp[data-f="1"]{opacity:1}
+.gw[data-gz="2"] .ln[data-f="2"],.gw[data-gz="2"] .nn[data-f="2"],.gw[data-gz="2"] .arcp[data-f="2"]{opacity:1}
+.gw[data-gz="3"] .ln[data-f="3"],.gw[data-gz="3"] .nn[data-f="3"],.gw[data-gz="3"] .arcp[data-f="3"]{opacity:1}
+.gw[data-gz="4"] .ln[data-f="4"],.gw[data-gz="4"] .nn[data-f="4"],.gw[data-gz="4"] .arcp[data-f="4"]{opacity:1}
+.gw[data-gz="5"] .ln[data-f="5"],.gw[data-gz="5"] .nn[data-f="5"],.gw[data-gz="5"] .arcp[data-f="5"]{opacity:1}
+.gw[data-gz="6"] .ln[data-f="6"],.gw[data-gz="6"] .nn[data-f="6"],.gw[data-gz="6"] .arcp[data-f="6"]{opacity:1}
+#gi{display:none}
+#gtip{position:fixed;display:none;z-index:60;max-width:300px;padding:12px 14px;background:var(--s);color:var(--tx);border:1px solid var(--bd);border-left:3px solid var(--ac);border-radius:12px;box-shadow:0 12px 32px rgba(26,31,54,.18);font-size:13px;line-height:1.5;pointer-events:none}
+.gsvg .ln{cursor:help}
+@media (min-width:1000px){.gl2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}.gcol{position:sticky;top:56px}.gcol .gw{padding:0;overflow:hidden}.gcol svg.gsvg{display:block;margin:0 auto;width:auto;max-width:100%;min-width:0;height:max(440px,calc(100vh - 262px))}.gside .hero{grid-template-columns:1fr;margin-bottom:12px}.gside h1{font-size:26px}.gside .zb{grid-template-columns:1fr}.gside .how{flex-direction:column;gap:6px}}
+#v.vin{animation:vin .35s ease both}@keyframes vin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ofloat,.ins,.cta,.side,.kpi>div{transition:transform .2s,box-shadow .2s,border-color .2s}
+.ofloat:hover,.ins:hover,.cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(26,31,54,.12);border-color:var(--ac)}
+.ob,.kc{cursor:pointer}.ob{transition:opacity .2s,transform .2s}.ob:hover{transform:translateY(-2px)}.ob:hover i{filter:brightness(1.1)}.ob:focus-visible,.kc:focus-visible,.srt:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:6px}
+.obars:has(.ob.on) .ob:not(.on){opacity:.35}.ob.on em{color:var(--ac)}.ob.on u{color:var(--tx);font-weight:600}
+.obars .ob i{transform-origin:bottom;animation:grow .6s cubic-bezier(.22,.61,.36,1) both}@keyframes grow{from{transform:scaleY(0)}}
+.kc{border-radius:10px;padding:2px 8px;margin:-2px -8px;transition:background .2s}.kc:hover{background:var(--acbg)}
+.srt{cursor:pointer;user-select:none;white-space:nowrap}.srt:hover{color:var(--ac)}.srt.asc::after{content:" \25B2";font-size:9px}.srt.dsc::after{content:" \25BC";font-size:9px}
+tr:hover td{background:var(--acbg)}
+button:active{transform:scale(.97)}
+.rvp{opacity:0;transform:translateY(14px)}.rvp.rvi{opacity:1;transform:none;transition:opacity .5s,transform .5s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rvp{opacity:1;transform:none}}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}.bc{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}.bc button{border:0;background:none;color:var(--mu);cursor:pointer;padding:4px 0;font:inherit;min-height:0}.bc button.on,.bc b{color:var(--tx);font-weight:600}#gsug{position:absolute;right:0;top:calc(100% + 6px);width:290px;max-width:80vw;background:var(--s);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 32px rgba(26,31,54,.18);padding:6px;z-index:50}#gsug[hidden]{display:none}#gsug button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:9px;font:inherit;font-size:14px;color:var(--tx);cursor:pointer;min-height:0}#gsug button:hover,#gsug button.on{background:var(--acbg)}#gsug span{font-size:12px;color:var(--mu)}#gsug p{margin:0;padding:8px 10px;font-size:13px;color:var(--mu)}.gsw{position:relative}
+#gsearch{border:1px solid var(--bd);border-radius:999px;padding:8px 16px;background:var(--s);color:var(--tx);font:inherit;width:240px;max-width:100%}.fcard{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin-bottom:14px}.gsvg .arcp,.gsvg .nn,.gsvg .sn{transition:filter .2s}.gsvg .arcp:hover,.gsvg .nn:hover,.gsvg .sn:hover{filter:brightness(1.05) saturate(1.08)}.gsvg .nn.sel>path:first-child{stroke:var(--tx);stroke-width:3px}
+</style>
+</head>
+<body>
+<div class="ds" id="ds"></div>
+<div class="w">
+<header class="top"><div class="brand"><b>Client Studio</b><span>Your global fragrance partner</span></div><nav id="tabs" role="tablist" aria-label="Sections"></nav><div class="acts"><button class="chip" id="lvb" data-a="live" aria-label="Pause or resume live updates" style="cursor:pointer;padding:8px 14px"></button><select id="rl" data-s="role" aria-label="Viewing as"></select><button class="pb" id="cta" data-a="tab" data-k="works">Upload your data</button></div></header>
+<main id="v"></main>
+<footer class="mu">Sample data for demonstration. Nothing here is saved or sent anywhere.</footer>
+</div>
+<script>
+const R=['Mumbai','Delhi','Dubai','Riyadh','London','Paris','New York','Los Angeles','São Paulo','Lagos','Johannesburg','Singapore','Tokyo','Sydney'],F=['Citrus','Fresh','Floral','Gourmand','Woody','Amber','Musk'],COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const NL='Bergamot|0|t|.2|.3;Lemon|0|t|.1|.3;Grapefruit|0|t|.2|.3;Mandarin|0|t|.3|.3;Marine accord|1|t|0|.3;Mint|1|t|0|.3;Green tea|1|h|.1|.3;Jasmine|2|h|.4|.6;Rose|2|h|.5|.6;Tuberose|2|h|.6|.8;Orange blossom|2|h|.4|.5;Iris|2|h|.3|.5;Vanilla|3|b|.9|.8;Tonka bean|3|b|.8|.7;Coffee|3|h|.8|.7;Caramel|3|b|.9|.8;Sandalwood|4|b|.6|.6;Cedar|4|b|.4|.5;Vetiver|4|b|.4|.6;Patchouli|4|b|.6|.8;Oud|4|b|.8|1;Amber|5|b|.9|.9;Labdanum|5|b|.8|.8;Saffron|5|h|.8|.8;Cardamom|5|t|.6|.5;White musk|6|b|.5|.4;Ambroxan|6|b|.5|.6';
+const N={};NL.split(';').forEach(s=>{const[a,f,l,w,i]=s.split('|');N[a]={n:a,f:+f,l,w:+w,i:+i}});
+const SZ=[1,1.1,.9,.8,1,.9,1.2,1,.8,.6,.5,.7,.9,.6],HB={t1:[1.4,1.4,1.2,1,.6,.5,.6,.5,.3,.4,.3,.5,.3,.3],t2:[.4,.4,.6,.5,1.4,1.4,1.3,1.1,.9,.4,.5,.6,.5,.7],t3:[.5,.5,.5,.4,.4,.4,.5,.5,.5,1.2,1.2,1.4,1.4,1.3]};
+const MKT=[[.12,.07,.16,.18,.17,.2,.1],[.08,.06,.14,.14,.2,.26,.12],[.05,.04,.12,.14,.22,.33,.1],[.04,.03,.11,.13,.24,.35,.1],[.16,.12,.2,.14,.16,.08,.14],[.14,.1,.26,.12,.16,.08,.14],[.14,.14,.16,.18,.14,.1,.14],[.15,.16,.15,.17,.13,.09,.15],[.2,.16,.2,.14,.1,.08,.12],[.1,.08,.2,.2,.14,.14,.14],[.14,.12,.18,.16,.16,.1,.14],[.18,.2,.18,.1,.1,.08,.16],[.14,.2,.2,.08,.12,.06,.2],[.18,.18,.18,.12,.14,.08,.12]];
+const P=(id,n,t,h,b,sc)=>({id,n,t,h,b,sc,u:[]});
+const T={
+t1:{name:'Aroma Retail Ltd',share:true,p:[P('A-101','Oud Noir',['Cardamom','Bergamot'],['Saffron','Rose'],['Oud','Amber'],320),P('A-102','Citrus Bloom',['Bergamot','Grapefruit','Mandarin'],['Orange blossom','Jasmine'],['White musk','Cedar'],450),P('A-103','Vanilla Amber',['Mandarin'],['Coffee','Iris'],['Vanilla','Tonka bean','Amber'],200),P('A-104','Marine Zest',['Lemon','Marine accord'],['Green tea'],['Ambroxan'],240),P('A-105','Caramel Noir',['Cardamom'],['Coffee'],['Caramel','Vanilla'],220)]},
+t2:{name:'Zenith Brands',share:true,p:[P('Z-201','Aqua Marine',['Marine accord','Mint','Lemon'],['Green tea','Jasmine'],['Cedar','Vetiver'],380),P('Z-202','Rose Velvet',['Bergamot'],['Rose','Tuberose','Iris'],['Sandalwood','Ambroxan'],340),P('Z-203','Neroli Garden',['Mandarin','Bergamot'],['Orange blossom','Jasmine','Iris'],['White musk'],300),P('Z-204','Vanilla Cashmere',['Mandarin'],['Coffee'],['Vanilla','Tonka bean','Ambroxan'],260)]},
+t3:{name:'Nova Scents',share:false,p:[P('N-301','Midnight Patchouli',['Cardamom'],['Saffron','Tuberose'],['Patchouli','Oud','Labdanum'],260),P('N-302','Sweet Tonka',['Mandarin'],['Coffee'],['Tonka bean','Caramel','Vanilla'],300),P('N-303','Fresh Linen',['Lemon','Mint'],['Green tea'],['Vetiver','Cedar'],280),P('N-304','Citrus Sport',['Grapefruit','Lemon','Mint'],['Green tea'],['White musk'],270)]}};
+const S={mode:'light',role:'t1',tab:'map',fam:-1,gr:-1,hs:'warm',ui:'maison',gz:-1,gs:-1,gn:'',j:0,pid:'',sty:'Balanced',min:2,cc:'t1',cj:0,msg:'',last:null};
+const inbox={t1:[],t2:[],t3:[]},reqs=[],LW={t:.2,h:.3,b:.5};
+const $=id=>document.getElementById(id),sum=a=>a.reduce((x,y)=>x+y,0),pc=v=>Math.round(v*100)+'%',fmt=v=>Math.round(v).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opt=(a,v)=>a.map((x,i)=>`<option value="${i}"${i==v?' selected':''}>${esc(x)}</option>`).join('');
+const nw=p=>{const o=[];['t','h','b'].forEach(l=>p[l].forEach(x=>o.push([N[x],LW[l]/p[l].length])));return o};
+const fw=p=>{const a=Array(7).fill(0);nw(p).forEach(([n,w])=>a[n.f]+=w);return a};
+const port=t=>{const a=Array(7).fill(0);t.p.forEach(p=>fw(p).forEach((v,i)=>a[i]+=v/t.p.length));return a};
+const heav=t=>sum(t.p.map(p=>sum(nw(p).map(([n,w])=>n.i*w))))/t.p.length;
+const hl=h=>h<.55?'Light':h<.7?'Balanced':'Heavy';
+const sales=ts=>{const m=R.map(()=>Array(7).fill(0));ts.forEach(t=>t.p.forEach(p=>{const f=fw(p);R.forEach((r,j)=>f.forEach((v,i)=>m[j][i]+=v*p.u[j]))}));return m};
+const noteU=ts=>{const m={};ts.forEach(t=>t.p.forEach(p=>nw(p).forEach(([n,x])=>{m[n.n]=m[n.n]||Array(R.length).fill(0);R.forEach((r,j)=>m[n.n][j]+=x*p.u[j])})));return m};
+const pos=p=>{let w=0,i=0;nw(p).forEach(([n,x])=>{w+=n.w*x;i+=n.i*x});return[w,i]};
+const topK=(m,j)=>{let b='',v=0;for(const k in m)if(m[k][j]>v){v=m[k][j];b=k}return b};
+function ideas(t,j,sty){const pt=port(t),g=F.map((f,i)=>[MKT[j][i]-pt[i],i]).sort((a,b)=>b[0]-a[0]),fs=[g[0][1],g[1][1]],tg={Light:.35,Balanced:.6,Heavy:.85}[sty];
+const pick=l=>{const all=Object.values(N).filter(n=>n.l===l),s=a=>a.sort((x,y)=>Math.abs(x.i-tg)-Math.abs(y.i-tg));return[...s(all.filter(n=>fs.includes(n.f))),...s(all.filter(n=>!fs.includes(n.f)))].slice(0,2).map(n=>n.n)};
+const c={t:pick('t'),h:pick('h'),b:pick('b'),why:`${R[j]} demand for ${F[fs[0]]} is ${pc(MKT[j][fs[0]])}, but it is only ${pc(pt[fs[0]])} of this portfolio. ${F[fs[1]]} is the next gap.`,j,sty};
+c.name=c.h[0]+' '+c.b[0];const b=[...t.p].sort((x,y)=>y.u[j]-x.u[j])[0];c.ref=`Builds on ${b.n}, the top seller in ${R[j]}.`;return c}
+const pyr=p=>[['Top','t'],['Heart','h'],['Base','b']].map(([l,k])=>`<div class="r"><b>${l}</b>${p[k].map(x=>`<span class="nt">${esc(x)}</span>`).join('')}</div>`).join('');
+function heat(m){const mx=Math.max(1,...m.flat()),best=F.map((f,i)=>m.reduce((a,r,k)=>r[i]>m[a][i]?k:a,0));return`<div class="tw"><table class="heat"><tr><th>City</th>${F.map(f=>`<th>${f}</th>`).join('')}<th class="tt">Total</th></tr>${m.map((r,j)=>`<tr><th>${R[j]}</th>${r.map((v,i)=>`<td class="${best[i]===j?'best':''}" style="background:color-mix(in srgb,var(--ac) ${Math.round(v/mx*65)}%,transparent)" title="${R[j]} · ${F[i]}: ${fmt(v)} units${best[i]===j?' (best city for this family)':''}">${fmt(v)}</td>`).join('')}<td class="tt">${fmt(sum(r))}</td></tr>`).join('')}</table></div>`}
+function radar(a,b){const c=150,rr=100,mx=.35,an=i=>-Math.PI/2+i*2*Math.PI/7,pt=(i,v)=>{const k=Math.min(v/mx,1);return[c+rr*k*Math.cos(an(i)),c+rr*k*Math.sin(an(i))]},poly=(x,s)=>`<polygon points="${x.map((v,i)=>pt(i,v).join(',')).join(' ')}" ${s}/>`;let g='';
+[.1,.2,.3].forEach(v=>g+=poly(Array(7).fill(v),'fill="none" stroke="var(--bd)"'));F.forEach((f,i)=>{const[x,y]=pt(i,mx*1.22);g+=`<text x="${x}" y="${y+4}" text-anchor="middle">${f}</text>`});
+g+=poly(b,'fill="none" stroke="var(--c2)" stroke-width="2" stroke-dasharray="5 4"')+poly(a,'fill="var(--c1)" fill-opacity=".25" stroke="var(--c1)" stroke-width="2.5"');
+return`<svg viewBox="0 0 300 300" role="img" aria-label="Olfactory wheel: portfolio share by family against regional demand">${g}</svg>`}
+function scat(t,sid){let g='<line x1="40" y1="260" x2="350" y2="260" stroke="var(--bd)"/><line x1="40" y1="20" x2="40" y2="260" stroke="var(--bd)"/><text x="40" y="282">Cool</text><text x="350" y="282" text-anchor="end">Warm</text><text x="48" y="252">Light</text><text x="48" y="34">Intense</text>';
+t.p.forEach((p,k)=>{const[w,i]=pos(p),x=40+w*310,y=260-i*240,r=6+Math.sqrt(sum(p.u))/3.2;const on=p.id===sid;g+=`${on?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--tx)" stroke-width="2" stroke-dasharray="4 3"/>`:''}<circle cx="${x}" cy="${y}" r="${r}" fill="${COL[k%4]}" fill-opacity=".35" stroke="${COL[k%4]}" stroke-width="2"/><text x="${x}" y="${k%2?y+r+15:y-r-5}" text-anchor="middle" style="fill:var(--tx);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${esc(p.n)}</text>`});
+return`<svg viewBox="0 0 360 300" role="img" aria-label="Positioning map: cool to warm, light to intense, bubble size is units sold">${g}</svg>`}
+const concept=c=>`<div class="cc"><h3>${esc(c.name)}</h3><div class="mu">${esc(c.sty)} concept for ${R[c.j]}</div>${pyr({t:c.t,h:c.h,b:c.b})}<p>${esc(c.why)} ${esc(c.ref)}</p></div>`;
+const GD=(a,b,c)=>`<div class="gd"><div><b>What you're seeing</b>${a}</div><div><b>How to use it</b>${b}</div><div><b>What to do next</b>${c}</div></div>`;
+function cv(){const t=T[S.role],pt=port(t),h=heav(t),j=S.j;let o='';
+if(S.tab==='port'){const p=t.p.find(x=>x.id===S.pid)||t.p[0],g=F.map((f,i)=>[MKT[j][i]-pt[i],i]).sort((a,b)=>b[0]-a[0]),hv=F.map((f,i)=>[pt[i]-MKT[j][i],i]).sort((a,b)=>b[0]-a[0]);
+const PW=['Fresh and zesty','Fresh and airy','Soft and floral','Sweet and cosy','Warm and woody','Rich and spicy','Clean and soft'],pk=q=>{const w=fw(q),o=w.map((v,i)=>[v,i]).sort((x,y)=>y[0]-x[0]);return o},tag=q=>{const o=pk(q);return PW[o[0][1]]+' · '+F[o[0][1]]+(o[1][0]>.15?' & '+F[o[1][1]]:'')},st=q=>{const v=pos(q)[1];return v<.5?'Light':v<.7?'Balanced':'Strong'},bc=q=>R[q.u.indexOf(Math.max(...q.u))],tu=q=>sum(q.u),mxu=Math.max(...t.p.map(tu));
+const x3=y=>45-41*(y-4)/80,BD={t:['Top','smelled first, in the first few minutes'],h:['Heart','the main character, once the top fades'],b:['Base','the lasting trail that stays for hours']},tri=q=>`<svg class="tri" viewBox="0 0 90 88" width="130" height="126" role="img" aria-label="Note pyramid">${[[4,31,'#fcd34d','t'],[31,58,'#f472b6','h'],[58,84,'#6366f1','b']].map(([a,b,c,k])=>`<polygon class="tb" data-b="${k}" tabindex="0" data-tip="${BD[k][0]} notes: ${q[k].map(esc).join(', ')}. ${BD[k][1][0].toUpperCase()+BD[k][1].slice(1)}." points="${x3(a)},${a} ${90-x3(a)},${a} ${90-x3(b)},${b} ${x3(b)},${b}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join('')}</svg>`;
+const top3=[...R.map((r,k)=>[r,p.u[k]])].sort((x,y)=>y[1]-x[1]).slice(0,3),m3=top3[0][1]||1,ptot=tu(p)||1;
+const rk={Top:'t',Heart:'h',Base:'b'},row=(l,c,a)=>`<div class="prow" data-b="${rk[l]}" style="display:flex;gap:10px;align-items:center;min-height:38px"><b style="font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);width:50px">${l}</b><span style="font-size:11px;color:var(--mu);width:150px">${c}</span><span>${a.map(x=>`<span class="nt">${esc(x)}</span>`).join('')}</span></div>`;
+o=`<h2>My fragrances</h2><p class="lead" style="margin-bottom:6px">${esc(t.name)} sells ${t.p.length} perfumes. Tap one to see what is inside it and where it sells.</p>
+<div class="pgrid" role="group" aria-label="Choose a perfume">${t.p.map((q,k)=>`<button class="pcard" data-a="pf" data-k="${q.id}" aria-pressed="${q.id===p.id}"><span class="pn"><i style="background:${COL[k%4]}"></i>${esc(q.n)}</span><span class="pt">${esc(tag(q))}</span><span class="pm"><b>${fmt(tu(q))}</b> units · best in ${esc(bc(q))}</span><span class="pb2"><i style="width:${Math.round(tu(q)/mxu*100)}%"></i></span></button>`).join('')}</div>
+<section class="pdet"><div class="pdl">${tri(p)}</div><div class="pdr"><h3 style="margin:0 0 2px">${esc(p.n)}</h3><p class="mu" style="margin:0 0 8px">${esc(tag(p))} · ${st(p)} strength</p>${row('Top','smelled first, in minutes',p.t)}${row('Heart','the main character',p.h)}${row('Base','lasts for hours',p.b)}</div><div class="pds"><h4>Where it sells most</h4>${top3.map(([r,u])=>`<div class="gapb" style="grid-template-columns:90px 1fr 70px"><span>${r}</span><div class="bt"><i style="width:${Math.round(u/m3*100)}%;background:var(--ac)"></i></div><span class="mu">${fmt(u)}</span></div>`).join('')}<p class="cap">${pc(top3[0][1]/ptot)} of its sales are in ${top3[0][0]}.</p></div></section>
+<h2 style="margin-top:30px">How your range compares with a city</h2>
+<div class="ctl"><label>City<select data-s="j">${opt(R,j)}</select></label></div>
+<div class="g2"><div class="cmpc over"><b>Too much of</b><h3>${F[hv[0][1]]}</h3><p>${pc(pt[hv[0][1]])} of your range, but ${R[j]} wants only ${pc(MKT[j][hv[0][1]])}.</p></div><div class="cmpc gap"><b>Not enough of</b><h3>${F[g[0][1]]}</h3><p>${R[j]} wants ${pc(MKT[j][g[0][1]])}, but only ${pc(pt[g[0][1]])} of your range is ${F[g[0][1]]}. Your best gap to fill.</p><button class="pb" data-a="tab" data-k="idea" style="margin-top:6px">Get an idea for this</button></div></div>
+<p class="mu" style="margin-top:12px">Overall style of your range: <b>${hl(h)}</b> (${Math.round(h*100)} out of 100 for strength).</p>
+<div class="g2"><div><h3>Scent mix vs demand</h3><div class="lg"><span><i style="background:var(--c1)"></i>Your range</span><span><i style="background:var(--c2)"></i>What ${R[j]} wants</span></div>${radar(pt,MKT[j])}<p class="cap">Where the dashed line sticks out past the purple area, you are under-serving that scent.</p></div><div><h3>How your perfumes feel</h3>${scat(t,p.id)}<p class="cap">Left = cooler and fresher, right = warmer and richer. Higher = stronger. Bigger bubble = more sold. The ringed one is ${esc(p.n)}.</p></div></div>`}
+if(S.tab==='works'){const m=sales([t]),nu=noteU([t]),bs=R.map((r,k)=>{const b=[...t.p].sort((x,y)=>y.u[k]-x.u[k])[0];return{r,b,u:b.u[k],n:topK(nu,k)}}).sort((a,b)=>b.u-a.u).slice(0,6);
+const fam=F.map((f,i)=>[f,sum(m.map(r=>r[i]))]).sort((x,y)=>y[1]-x[1]),tc=R.map((r,k)=>[r,sum(m[k])]).sort((x,y)=>y[1]-x[1]),tot=sum(m.flat())||1;
+o=`<h2>Sales by region</h2>${GD('A table of how many units you sold in each city, split by scent family. Darker cells = more units.','Look across a row to see what one city likes. Look down a column to see where a family sells. The <b>outlined</b> cell is the best city for that family. Hover any cell for details.','Check the best-sellers below, then upload fresh numbers at the bottom to keep this up to date.')}
+<div class="ostats" style="margin:12px 0"><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Total units</p><b style="font:600 24px var(--serif)">${fmt(tot)}</b></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best city</p><b style="font:600 24px var(--serif)">${tc[0][0]}</b><span class="mu" style="font-size:12px"> ${fmt(tc[0][1])} units · ${pc(tc[0][1]/tot)}</span></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best family</p><b style="font:600 24px var(--serif)">${fam[0][0]}</b><span class="mu" style="font-size:12px"> ${pc(fam[0][1]/tot)} of sales</span></div></div>
+<h3>Where each family sells</h3>${heat(m)}
+<h3>Best sellers in your top cities</h3><ul class="c cols">${bs.map(x=>`<li><b>${x.r}</b>: ${esc(x.b.n)}, ${fmt(x.u)} units. Notes doing the work: ${esc(x.n)}.</li>`).join('')}</ul>
+<section class="ins" style="margin:18px 0"><h3 style="margin-top:0">Update your numbers</h3><p class="mu">Have newer sales? Upload a CSV with three columns: <b>perfume, city, units</b>. We match the columns, show you a preview, and nothing is saved until you confirm. No file handy? Try the sample.</p><div class="ctl"><input type="file" id="up" accept=".csv,.xlsx,.pdf" aria-label="Choose a file"><button data-a="sample">Load sample upload</button></div><div id="upc">${upHTML()}</div><label class="mu"><input type="checkbox" data-s="share"${t.share?' checked':''}> Share anonymised totals with my manufacturer’s insights</label></section>`}
+if(S.tab==='idea'){const c=ideas(t,j,S.sty);S.last=c;
+const pt=port(t),gp=F.map((f,i)=>[i,MKT[j][i]-pt[i]]).sort((x,y)=>y[1]-x[1]).slice(0,3);
+o=`<h2>Inspiration for your next perfume</h2>${GD('A ready-made perfume idea for the city you choose, built from the scent families that city wants more of than your range offers today.','Pick a city, then pick how strong you want it. The idea and ingredients update instantly.','Like it? Press “Ask our team to develop this” and your manufacturer receives it as a request.')}<div class="ctl"><label>City<select data-s="j">${opt(R,j)}</select></label></div><div class="stg3" role="group" aria-label="Strength">${[['Light','Fresh, airy, subtle'],['Balanced','Everyday wear'],['Heavy','Rich, bold, long-lasting']].map(([x,d])=>`<button data-a="sty" data-k="${x}" aria-pressed="${x===S.sty}">${x}<span>${d}</span></button>`).join('')}</div>
+<div class="g2"><div>${concept(c)}<button class="pb" data-a="req">Ask our team to develop this</button><div>${S.msg}</div></div><div><h3 style="margin-top:0">Why this idea?</h3><p class="cap" style="margin-bottom:8px">Biggest gaps in ${R[j]}. The bar is how much of your range is that family; the number is what the city wants.</p>${gp.map(([i,d])=>`<div class="gapb"><span>${F[i]}</span><div class="bt"><i style="width:${Math.min(100,Math.round(pt[i]/.35*100))}%;background:${FC[i]}"></i></div><span class="mu">wants ${pc(MKT[j][i])}</span></div>`).join('')}<p class="cap">The ingredients are chosen from these families, matched to your strength choice.</p></div></div>
+<h3>From your manufacturer</h3>${inbox[S.role].length?inbox[S.role].map(concept).join(''):'<p class="mu">Nothing yet. When your manufacturer suggests a perfume, it appears here.</p>'}`}
+return o}
+function mv(){const all=Object.entries(T),sh=all.filter(([k,t])=>t.share).map(([k,t])=>t);let o='';
+if(S.tab==='ins'){o=`<h2>Insights across clients</h2>${GD('What your clients sell, combined and anonymised, so no single client can be identified.','Raise the minimum-clients setting to be stricter about privacy. Cells with the outline are the best city for a family.','Use the “Notes that perform” table to decide which ingredients to push.')}<div class="ctl"><label>Minimum clients before showing group data<select data-s="min">${[2,3,5].map(x=>`<option${x==S.min?' selected':''}>${x}</option>`).join('')}</select></label></div><p class="mu">${sh.length} of ${all.length} clients share anonymised data. Use 5 or more in production.</p>`;
+if(sh.length<S.min)o+=`<div class="bar">Group data is hidden: fewer than ${S.min} clients are sharing, so no client could be told apart.</div>`;
+else{const m=sales(sh),nu=noteU(sh),nt=Object.entries(nu).map(([k,a])=>[k,sum(a),a.indexOf(Math.max(...a))]).sort((a,b)=>b[1]-a[1]).slice(0,8);
+o+=`<ul class="c">${R.map((r,j)=>{const x=Math.max(...m[j]);return`<li><b>${r}</b>: ${F[m[j].indexOf(x)]} leads with ${pc(x/sum(m[j]))} of units.</li>`}).join('')}</ul><h3>Units by region and family</h3>${heat(m)}<h3>Notes that perform</h3><div class="tw"><table><tr><th>Note</th><th>Family</th><th>Units attributed</th><th>Strongest region</th></tr>${nt.map(([k,u,j])=>`<tr><td>${esc(k)}</td><td>${F[N[k].f]}</td><td>${fmt(u)}</td><td>${R[j]}</td></tr>`).join('')}</table></div>`}}
+if(S.tab==='cl'){o=`<h2>Clients: portfolio balance</h2>${GD('One row per client: whether they share data, how intense their range is, and where they are thin against demand.','Compare the “Character” bars and the “Thinnest” column across clients.','Open <b>Compose ideas</b> to send a client a perfume that fills their gap.')}<div class="tw"><table><tr><th>Client</th><th>Sales data</th><th>Character</th><th>Heaviest family</th><th>Thinnest against demand</th></tr>${all.map(([k,t])=>{const pt=port(t),h=heav(t);let b=[-9,0,0];R.forEach((r,j)=>F.forEach((f,i)=>{const g=MKT[j][i]-pt[i];if(g>b[0])b=[g,j,i]}));const hf=pt.indexOf(Math.max(...pt));
+return`<tr><td>${esc(t.name)}</td><td><span class="chip ${t.share?'ok':'wn'}">${t.share?'Shared':'Private'}</span></td><td>${hl(h)}<div class="hb"><i style="width:${Math.round(h*100)}%"></i></div></td><td>${F[hf]} (${pc(pt[hf])})</td><td>${F[b[2]]} in ${R[b[1]]}</td></tr>`}).join('')}</table></div>`}
+if(S.tab==='comp'){const t=T[S.cc],c=ideas(t,S.cj,S.sty);S.last=c;
+o=`<h2>Compose an idea for a client</h2>${GD('A perfume concept built for one client in one city, from the gap between their range and local demand.','Pick the client, city and strength. Read the idea, then send it.','The client sees it under “From your manufacturer”. Their requests appear at the bottom.')}<div class="ctl"><label>Client<select data-s="cc">${all.map(([k,x])=>`<option value="${k}"${k===S.cc?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label><label>Region<select data-s="cj">${opt(R,S.cj)}</select></label><label>Style<select data-s="sty">${['Light','Balanced','Heavy'].map(x=>`<option${x===S.sty?' selected':''}>${x}</option>`).join('')}</select></label></div>${concept(c)}<button class="pb" data-a="send">Send to ${esc(t.name)}</button><div>${S.msg}</div><h3>Requests from clients</h3>${reqs.length?reqs.map(r=>`<p class="mu">${esc(r.from)} asked for:</p>${concept(r.c)}`).join(''):'<p class="mu">None yet.</p>'}`}
+return o}
+Object.values(T).forEach((t,ti)=>t.p.forEach(p=>{const f=fw(p),hb=HB['t'+(ti+1)];p.u=R.map((r,j)=>Math.round(p.sc*SZ[j]*hb[j]*Math.pow(f.reduce((a,v,i)=>a+v*MKT[j][i],0)*7,3)*(0.8+0.4*((p.id.charCodeAt(2)*31+j*17+p.id.charCodeAt(4)*7)%100)/100)))}));
+const FC=['#f59e0b','#06b6d4','#ec4899','#f97316','#6366f1','#ef4444','#a78bfa'],GP=[[92.4,32.7],[93.5,28.6],[84.5,30.2],[81.2,30],[58,14.5],[60.3,17.5],[29,20.5],[8.5,24.5],[38,49.8],[59,37],[71,52],[104,40],[118,21.5],[123.5,57]],IND={cx:94.9,cy:33.2,k:7.5},WLD={cx:67,cy:35.5,k:1},V={...WLD};
+const MH='00000000000c0000000000000000000000,00000000001e6000000000000000000000,000000003fffff00000c03000000000000,000000027efffe00f0000080c000000000,000000f2b9fffe00000380ffe300000000,00000706d0fff803800407fff080000000,01e003e5f8fff807c0042ffff9f8060000,07fdfbdcbc3ff00fff01dfffffffff0000,0fffffff1c7f000fffdffffffffffff000,1ffffffa387c0e07ef7fffffffffffc800,ffffffe0c0380007dfffffffffffffc000,fdffffe1c0100007c3fffffffffff20000,61ffffc1f0000062cfffffffffff030000,00ffffe3f80000621ffffffffffe038000,007ffff7fc0001b3ffffffffffff818000,007ffffffc0001f7ffffffffffffe08000,007fffff8c00001fffffffffffffe00000,007fffff8c00007fffffffffffffe00000,007fffffc000003fffffffffffffe00000,00fffffe0000003d7fffffffffffe60000,01fffffc000001f09fffffffffff860000,01fffffc000001e25bffffffffff860000,01fffffc000001e0cbfffffffffc860000,01fffffc0000009e00fffffffffc460000,00fffffc000000fe007ffffffffe1c0000,00ffff30000001ff883fffffffff100000,00fff600000003ffffffffffffff000000,00ff030000001bffffff7fffffff000000,00ff030000003fffffff8fffffff000000,007f000000007fffffffd3fffffe800000,003e030000007ffffffffbfffffc000000,000e318000003ffffffff9ff8fc0000000,000f603000001ffffffff1ff87d0000000,0003e00000001fffffffc00f07e0c00000,0000780000001ffffffb800e01f0c00000,0000180000001ffffffc000e0170000000,000008f800000ffffffcc0060170b00000,000004fe000007ffffffc0050120100000,000001ff000007ffffff80010080300000,000001ffe0000367ffff800002c1000000,000001fff0000001ffff00000147000000,000003fff0000001fffe000000ef000000,000003fff8000003fffc000001ff430000,000003ffff800003fff8000001ff63e000,00000fffffc00003fff0000001f060f800,00000fffffe00003fff0000000fc007800,00000fffffe00001fff800000000003400,00000fffffc000007ff800000000000200,000007ffffc000007ff800000000030000,000001ffff800000fff880000000173000,0000007fff800000fff1800000003fb000,0000001fff800000ffe1800000007ff000,0000001fff8000007fc380000000fff800,0000001fff0000007fc300000003fff800,0000001ffc0000007fc300000007fffc00,0000001ff80000007f8000000007fffc00,0000001ffc0000003f8000000007fffc00,0000001ffe0000003f0000000007fffc00,0000000ffc0000001f0000000007fff800,0000000ffc0000001c00000000061ff000,0000000ff80000000000000000000fe004,0000000fe000000000000000000007c00c,0000000f8000000000000000000000000c,0000000f00000000000000000000018028,00000007000000000000000000000000c0,0000000700000000000000000000000100,0000000780000000000000000000000000,0000000780000000000000000000000000,0000000308000000000000000000000000,0000000180000000000000000000000000,0000000040000000000000000000000000';
+const MASK=MH.split(',').map(h=>{const a=[];h.split('').forEach(ch=>{const v=parseInt(ch,16);for(let b=3;b>=0;b--)a.push((v>>b)&1)});return a});
+let HM=null,LP=0,PINJ=null;
+const nodeData=()=>{const sh=Object.values(T).filter(t=>t.share),d=S.role==='m'?(sh.length>=S.min?sales(sh):null):sales([T[S.role]]);return R.map((r,j)=>d?{j,row:d[j],tot:sum(d[j])}:{j,row:null,tot:0})};
+const cs=()=>Math.min(HM.w/134,HM.h/71)*V.k,sx=c=>HM.w/2+(c-V.cx)*cs(),sy=r=>HM.h/2+(r-V.cy)*cs(),pr=j=>({x:sx(GP[j][0]),y:sy(GP[j][1])});
+function pinUpd(){const el=$('pins');if(!HM.nd)return;const nd=HM.nd,cand=nd.map((n,j)=>({j,t:n.tot,p:pr(j)})).sort((a,b)=>b.t-a.t).filter(x=>x.t>0),kept=[];
+cand.forEach(c=>{if(kept.length>=5)return;if(kept.some(o=>Math.hypot(o.p.x-c.p.x,o.p.y-c.p.y)<64))return;kept.push(c)});
+PINJ=new Set(kept.map(x=>x.j));if(!el)return;el.innerHTML=kept.map(({j,t,p},k)=>{const row=nd[j].row,tfi=row?row.indexOf(Math.max(...row)):-1,below=k%2===1;return `<div class="pin${below?' below':''}" style="left:${Math.round(p.x)}px;top:${Math.round(p.y)}px" title="${esc(R[j])}: ${fmt(t)} units"><i style="background:${tfi>=0?FC[tfi]:'var(--mu)'}"></i><span>${esc(R[j])}<br><b>${fmt(t)}</b></span></div>`}).join('')}
+function mapInit(){const cv=$('hm');if(!cv)return;const id=++LP,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const st=getComputedStyle(cv),gv=k=>st.getPropertyValue(k).trim();HM={cv,x:cv.getContext('2d'),nd:nodeData(),t0:performance.now(),dot:gv('--dot'),tx:gv('--tx'),mu:gv('--mu'),ac:gv('--ac'),bg:gv('--stg')};
+const fit=()=>{const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;HM.w=r.width;HM.h=r.height;HM.d=d};fit();
+let dr=null;
+cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY,m:0};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(!dr){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;cv.style.cursor=R.some((c,j)=>{const p=pr(j);return Math.hypot(p.x-px,p.y-py)<24})?'pointer':'grab';return}const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr.m+=Math.abs(dx)+Math.abs(dy);dr.x=e.clientX;dr.y=e.clientY;V.cx=Math.max(0,Math.min(134,V.cx-dx/cs()));V.cy=Math.max(0,Math.min(71,V.cy-dy/cs()))};
+cv.onpointerup=e=>{if(dr&&dr.m<5){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;let b=-1,bd=24;R.forEach((c,j)=>{const p=pr(j),q=Math.hypot(p.x-px,p.y-py);if(q<bd){bd=q;b=j}});if(b>=0){S.j=b;render()}}dr=null};
+$('zi').onclick=()=>V.k=Math.min(14,V.k*1.4);$('zo').onclick=()=>V.k=Math.max(1,V.k/1.4);$('zr').onclick=()=>Object.assign(V,WLD);
+const loop=()=>{if(id!==LP||!document.body.contains(cv))return;const r=cv.getBoundingClientRect();if(Math.abs(r.width-HM.w)>1)fit();if(performance.now()-(HM.nt||0)>600){HM.nd=nodeData();HM.nt=performance.now()}pinUpd();paint(rm?0:(performance.now()-HM.t0)/1000);requestAnimationFrame(loop)};loop()}
+function paint(t){const{x,w,h,d}=HM,c=cs(),H=S.hs==='holo';x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.shadowBlur=0;
+const c0=Math.max(0,Math.floor(V.cx-w/2/c)),c1=Math.min(133,Math.ceil(V.cx+w/2/c)),r0=Math.max(0,Math.floor(V.cy-h/2/c)),r1=Math.min(70,Math.ceil(V.cy+h/2/c)),gp=c>8?1.2:Math.min(.6,c/12);
+for(let r=r0;r<=r1;r++)for(let q=c0;q<=c1;q++){if(!MASK[r][q])continue;const tw=(q*7+r*13)%23===0,u=q/134;let al,col;
+if(H){al=tw?.75+.25*Math.sin(t*2+q):.8;col=`rgba(${tw?150:30},${Math.round(120+80*u)+(tw?45:0)},${Math.round(255-25*u)},${al})`}else{al=tw?.65+.3*Math.sin(t*1.5+q):.4+.08*((q*5+r*3)%4);col=`rgba(${HM.dot},${al})`}
+x.fillStyle=col;x.fillRect(sx(q)+gp,sy(r)+gp,c-2*gp,c-2*gp)}
+const hq=pr(0);
+R.forEach((n,j)=>{if(!j)return;const p=pr(j),mx=(hq.x+p.x)/2,my=(hq.y+p.y)/2-Math.hypot(p.x-hq.x,p.y-hq.y)*.3;
+x.strokeStyle=H?'rgba(255,122,217,.55)':`rgba(${HM.dot},.8)`;x.shadowColor='#ff7ad9';x.shadowBlur=H?8:0;x.lineWidth=1.1;x.beginPath();x.moveTo(hq.x,hq.y);x.quadraticCurveTo(mx,my,p.x,p.y);x.stroke();
+const u=(t*.3+j*.17)%1,a=(1-u)*(1-u),b=2*u*(1-u),c2=u*u;x.shadowBlur=0;x.fillStyle=H?'#fff':HM.ac;x.beginPath();x.arc(a*hq.x+b*mx+c2*p.x,a*hq.y+b*my+c2*p.y,2.5,0,7);x.fill()});
+const fam=S.fam,mt=Math.max(1,...HM.nd.map(n=>n.tot)),mf=fam<0?mt:Math.max(1,...HM.nd.map(n=>n.row?n.row[fam]:0)),zk=Math.min(2.4,1+.18*(V.k-1)),L=[];
+HM.nd.forEach(n=>{const p=pr(n.j),row=n.row,v=!row?0:fam<0?n.tot:row[fam],r=(5+9*Math.sqrt(v/mf))*zk,ti=row?(fam<0?row.indexOf(Math.max(...row)):fam):0;L.push({n,p,row,r,ti});
+if(!row){x.setLineDash([4,3]);x.strokeStyle=HM.mu;x.lineWidth=1.5;x.beginPath();x.arc(p.x,p.y,r,0,7);x.stroke();x.setLineDash([]);return}
+const gg=x.createRadialGradient(p.x,p.y,r*.5,p.x,p.y,r*2.4);gg.addColorStop(0,H?'rgba(140,255,255,.45)':`rgba(${HM.dot},.3)`);gg.addColorStop(1,H?'rgba(140,255,255,0)':`rgba(${HM.dot},0)`);x.fillStyle=gg;x.beginPath();x.arc(p.x,p.y,r*2.4,0,7);x.fill();
+x.shadowColor=FC[ti];x.shadowBlur=H?14:0;x.fillStyle=FC[ti];x.globalAlpha=.92;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill();x.globalAlpha=1;x.shadowBlur=0;x.strokeStyle=HM.bg;x.lineWidth=2;x.stroke();
+if(r>=13){x.fillStyle=TC[ti];x.font='600 11px Jost,system-ui,sans-serif';x.textAlign='center';x.fillText(pc(row[ti]/n.tot),p.x,p.y+4)}
+if(n.j===S.j){x.strokeStyle=HM.tx;x.lineWidth=1.5;x.beginPath();x.arc(p.x,p.y,r+5+2*Math.sin(t*3),0,7);x.stroke()}});
+const now=performance.now();RIP=RIP.filter(q=>now-q.t0<1800);RIP.forEach(q=>{if(S.role==='m'?!T[q.k].share:q.k!==S.role)return;const p=pr(q.j),a=(now-q.t0)/1800;x.strokeStyle=H?`rgba(125,255,154,${1-a})`:`rgba(${HM.dot},${1-a})`;x.lineWidth=2;x.beginPath();x.arc(p.x,p.y,10+a*46,0,7);x.stroke()});
+const used=[];x.lineJoin='round';
+L.slice().sort((a,b)=>(b.n.j===S.j)-(a.n.j===S.j)||b.n.tot-a.n.tot).forEach(o=>{if(PINJ&&PINJ.has(o.n.j)&&o.n.j!==S.j)return;const nm=R[o.n.j],fl=o.row?F[o.ti]:'Hidden';x.font='600 14px Jost,system-ui,sans-serif';const w1=x.measureText(nm).width;x.font='12px Jost,system-ui,sans-serif';const bw=Math.max(w1,x.measureText(fl).width),bh=32;
+for(const sd of ['r','l','t','b']){const bx=sd==='r'?o.p.x+o.r+8:sd==='l'?o.p.x-o.r-8-bw:o.p.x-bw/2,by=sd==='t'?o.p.y-o.r-6-bh:sd==='b'?o.p.y+o.r+6:o.p.y-bh/2;
+if(bx<4||bx+bw>w-4||by<4||by+bh>h-4)continue;
+if(used.some(u=>bx<u[0]+u[2]&&bx+bw>u[0]&&by<u[1]+u[3]&&by+bh>u[1]))continue;
+if(L.some(q=>q!==o&&Math.hypot(Math.max(bx-q.p.x,0,q.p.x-bx-bw),Math.max(by-q.p.y,0,q.p.y-by-bh))<q.r+2))continue;
+used.push([bx,by,bw,bh]);x.textAlign=sd==='l'?'right':sd==='r'?'left':'center';const tx=sd==='l'?bx+bw:sd==='r'?bx:bx+bw/2;
+x.lineWidth=4;x.strokeStyle=HM.bg;x.font='600 14px Jost,system-ui,sans-serif';x.fillStyle=HM.tx;x.strokeText(nm,tx,by+13);x.fillText(nm,tx,by+13);
+x.font='12px Jost,system-ui,sans-serif';x.fillStyle=HM.mu;x.strokeText(fl,tx,by+28);x.fillText(fl,tx,by+28);break}})}
+const lumTC=h=>{const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16));return(v[0]*299+v[1]*587+v[2]*114)/1000>150?'#2b2420':'#fff'},TC=FC.map(lumTC),PAL={holo:['#ffd23f','#3df2ff','#ff7ad9','#ff9f43','#7dff9a','#b388ff','#e8f4ff'],warm:['#f59e0b','#06b6d4','#ec4899','#f97316','#6366f1','#ef4444','#a78bfa']},applyStyle=()=>{FC.splice(0,7,...PAL[S.hs]);TC.splice(0,7,...FC.map(lumTC))};
+const mix=(row,dm)=>{const t=sum(row)||1;return row.map((v,i)=>[i,v/t]).sort((a,b)=>b[1]-a[1]).map(([i,q])=>`<div class="mb"><span>${F[i]}</span><div class="bt"><i style="width:${Math.min(100,Math.round(q*220))}%;background:${FC[i]}"></i><u style="left:${Math.min(98,Math.round(dm[i]*220))}%"></u></div><b>${pc(q)}</b></div>`).join('')};
+function mapv(){const m=S.role==='m',nd=nodeData(),j=S.j,all=Object.values(T),sh=all.filter(t=>t.share),tot=sum(nd.map(n=>n.tot)),ok=nd.some(n=>n.row),agg=F.map((f,i)=>sum(nd.map(n=>n.row?n.row[i]:0))),tf=ok?agg.indexOf(Math.max(...agg)):0,bc=ok?nd.reduce((a,n)=>n.tot>a.tot?n:a,nd[0]).j:0;let side,ins,cta,head,lead;S.cj=j;const fv=FEED.filter(e=>m?T[e.k].share:e.k===S.role).slice(0,6),live=`<section class="live"><div class="lh"><span class="pulse${LIVE?'':' off'}"></span><b>${LIVE?'Live orders':'Paused'}</b><span class="mu">&nbsp;· sample feed</span></div><ul class="c" id="lf">${fv.length?fv.map(e=>`<li><span class="mu">${e.time}</span> ${m?esc(e.c)+' · ':''}<b>${esc(e.p)}</b> +${e.u} units in ${R[e.j]}</li>`).join(''):'<li class="mu">Waiting for the next order…</li>'}</ul></section>`;
+if(!m){const t=T[S.role],pt=port(t),h=heav(t),row=nd[j].row,b=[...t.p].sort((x,y)=>y.u[j]-x.u[j])[0],nu=noteU([t]),c=ideas(t,j,S.sty),tb=[...t.p].sort((x,y)=>sum(y.u)-sum(x.u))[0];let g=[-9,0,0];R.forEach((r,jj)=>F.forEach((f,i)=>{const d=MKT[jj][i]-pt[i];if(d>g[0])g=[d,jj,i]}));
+head=`${esc(t.name)}: where your fragrances shine`;lead=`${F[tf]} leads across your cities and ${R[bc]} is your strongest market. Your biggest opportunity is ${F[g[2]].toLowerCase()} in ${R[g[1]]}.`;
+const ct=nd[j].tot,lf=row.indexOf(Math.max(...row)),pl=[...t.p].sort((x,y)=>y.u[j]-x.u[j]),mp=pl[0].u[j]||1,nt=Object.entries(nu).sort((x,y)=>y[1][j]-x[1][j]).slice(0,3).map(x=>x[0]);
+side=`<p class="eyebrow">Selected city</p><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">${R[j]}</h3><button class="chip" data-a="zoomc" style="cursor:pointer">Zoom to city</button></div><p class="cap" style="margin:4px 0 12px">Click another city on the map to switch.</p>
+<div class="cstat"><div><span>Units sold</span><b>${fmt(ct)}</b><em>${pc(ct/(tot||1))} of all sales</em></div><div><span>Leading family</span><b style="color:${FC[lf]}">${F[lf]}</b><em>${pc(row[lf]/(ct||1))} of this city</em></div></div>
+<h3>Perfumes in ${R[j]}</h3>${pl.map((q,k)=>`<div class="gapb" style="grid-template-columns:96px 1fr 52px"><span>${esc(q.n)}</span><div class="bt"><i style="width:${Math.round(q.u[j]/mp*100)}%;background:${k?'var(--mu)':'var(--ac)'}"></i></div><span class="mu">${fmt(q.u[j])}</span></div>`).join('')}
+<p class="cap">Top seller: <b>${esc(pl[0].n)}</b>. Notes doing the work: ${nt.map(esc).join(', ')}.</p>
+<h3>Your sales mix</h3><p class="cap" style="margin-bottom:6px">Bars = your sales by family. Black line = what the city wants.</p>${mix(row,MKT[j])}`;
+ins=`<li><b>Strongest market.</b> ${R[bc]}, with ${fmt(nd[bc].tot)} units.</li><li><b>Portfolio character.</b> ${hl(h)}, ${Math.round(h*100)} out of 100 on intensity.</li><li><b>Biggest opportunity.</b> ${F[g[2]]} in ${R[g[1]]}, ${Math.round(g[0]*100)} points under demand.</li><li><b>Top seller.</b> ${esc(tb.n)}, ${fmt(sum(tb.u))} units across all cities.</li>`;
+cta=`<p class="eyebrow">A new fragrance for ${R[j]}</p><h3 style="margin-top:0">${esc(c.name)}</h3>${pyr({t:c.t,h:c.h,b:c.b})}<p class="mu">${esc(c.why)}</p><button class="pb" data-a="tab" data-k="idea">Explore new ideas</button>`}
+else{const bs=sh.flatMap(t=>t.p).sort((x,y)=>sum(y.u)-sum(x.u))[0]||{n:'None yet'};head='Market overview across clients';lead=ok?`${F[tf]} leads overall and ${R[bc]} is the strongest city. ${sh.length} of ${all.length} clients are sharing data.`:`Group data stays hidden until ${S.min} clients share their data.`;
+if(!nd[j].row)side=`<p class="eyebrow">Selected city</p><h3 style="margin-top:0">${R[j]}</h3><button class="chip" data-a="zoomc" style="cursor:pointer;margin-bottom:8px">Zoom to this city</button><div class="bar">Group data is hidden until ${S.min} clients share.</div>`;
+else{const row=nd[j].row,nu=noteU(sh),top=Object.entries(nu).sort((a,b)=>b[1][j]-a[1][j]).slice(0,3);
+side=`<p class="eyebrow">Selected city</p><h3 style="margin-top:0">${R[j]}</h3><button class="chip" data-a="zoomc" style="cursor:pointer;margin-bottom:8px">Zoom to this city</button><p><b>${fmt(nd[j].tot)}</b> units, led by <b>${F[row.indexOf(Math.max(...row))]}</b>.<br>Notes performing here: ${top.map(x=>esc(x[0])).join(', ')}.</p><p class="mu">Bars show combined sales. The black line shows market demand.</p>${mix(row,MKT[j])}<h3>Where clients are thin</h3><ul class="c">${all.map(t=>{const pt=port(t),g=F.map((f,i)=>[MKT[j][i]-pt[i],i]).sort((a,b)=>b[0]-a[0])[0];return`<li>${esc(t.name)}: ${F[g[1]]}, ${Math.round(g[0]*100)} points under demand</li>`}).join('')}</ul>`}
+ins=ok?`<li><b>Leading family.</b> ${F[tf]}.</li><li><b>Strongest city.</b> ${R[bc]}.</li><li><b>Data shared.</b> ${sh.length} of ${all.length} clients.</li><li><b>Top seller.</b> ${esc(bs.n)}.</li>`:'<li>Not enough clients are sharing yet.</li>';
+cta=`<p class="eyebrow">Next step</p><h3 style="margin-top:0">Suggest a fragrance to a client</h3><p class="mu">Build a note concept for ${R[j]} and send it to the client.</p><button class="pb" data-a="tab" data-k="comp">Compose an idea</button>`}
+return`<p class="eyebrow">Overview</p><div class="hero"><div><h1>${head}</h1><p class="lead">${lead}</p></div><div class="kpi"><div><b>${ok?fmt(tot):'Hidden'}</b><span class="mu">Total units sold</span></div><div${ok?` class="kc" data-fam="${tf}" role="button" tabindex="0" title="Click to show only ${esc(F[tf])} on the map"`:''}><b>${ok?F[tf]:'None'}</b><span class="mu">Leading family</span></div><div><b>${R.length}</b><span class="mu">Cities</span></div></div></div>
+<div class="mapg"><div class="mapcol"><div class="ostats"><div class="ofloat oe2"><p class="eyebrow" style="margin:0 0 4px">Sales by family</p><b style="font:600 26px var(--serif);display:block">${ok?F[S.fam>=0?S.fam:tf]+' '+pc(agg[S.fam>=0?S.fam:tf]/(sum(agg)||1)):'No data yet'}</b><span class="mu" style="font-size:12px">${ok?(S.fam>=0?'of your sales. The map shows only '+F[S.fam]+'. Click it again to show all.':'of your sales, your top family. Click a family to filter the map.'):''}</span><div class="obars">${F.map((f,i)=>{const sh=agg[i]/(sum(agg)||1);return`<div class="ob${S.fam===i?' on':''}" data-fam="${i}" role="button" tabindex="0" aria-pressed="${S.fam===i}" title="${esc(f)}: ${pc(sh)} of sales. Click to ${S.fam===i?'show all families':'filter the map by this family'}"><em>${pc(sh)}</em><i style="height:${Math.max(6,Math.round(agg[i]/(Math.max(...agg)||1)*34))}px;background:${FC[i]}"></i><u>${f}</u></div>`}).join('')}</div></div></div><div class="stage"><canvas id="hm" role="img" aria-label="Map of cities showing the mix of fragrance families sold"></canvas><div class="pins" id="pins"></div><label class="hud">Show<select data-s="fam" aria-label="Fragrance family"><option value="-1">All families</option>${F.map((f,i)=>`<option value="${i}"${i===S.fam?' selected':''}>${f}</option>`).join('')}</select></label><div class="hl"><b>Top family</b>${F.map((f,i)=>`<span><i style="background:${FC[i]}"></i>${f}</span>`).join('')}</div><div class="zc"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Switch between India and the world">⟲</button></div></div></div><aside class="side">${side}</aside></div>
+${GD(m?'A world map of sales from clients who share data. Each bubble is a city; its colour is the top family and its size is units sold.':'A world map of your sales. Each bubble is a city; its colour is the top scent family there and its size is units sold.','Click a city bubble to see its details on the right. Click a family bar (top card) to show only that family. Use + / − to zoom.','Read “What stands out” above, then open <b>Olfactory graph</b> for ingredients or <b>New ideas</b> for your next perfume.')}
+${live}<div class="zb"><section class="ins"><h3 style="margin-top:0">What stands out</h3><ul class="c">${ins}</ul></section><section class="cta">${cta}</section></div>`}
+let GSEL=null,GGD={},GT='';
+function gset(k,id){const G=GGD,ns=new Set(),ps=new Set(),q=z=>document.querySelectorAll('.gsvg '+z),gr=G.gr;
+if(k==='n'){ns.add(id);(G.np[id]||[]).forEach(x=>ps.add(x))}
+else if(k==='p'){ps.add(id);(G.pn[id]||[]).forEach(n=>ns.add(n))}
+else if(k==='f'){G.all.forEach(n=>{if(String(N[n].f)===id){ns.add(n);(G.np[n]||[]).forEach(x=>ps.add(x))}})}
+q('.ln').forEach(l=>{const ok=!k||(k==='n'&&l.dataset.n===id)||(k==='p'&&l.dataset.p===id)||(k==='f'&&l.dataset.f===id);l.style.opacity=ok?.85:.04});
+q('.nn').forEach(e=>e.style.opacity=k?(ns.has(e.dataset.hn)?1:.18):1);q('.sn').forEach(e=>e.style.opacity=k?(e.dataset.hs.split('|').some(n=>ns.has(n))?1:.18):1);
+q('.pp').forEach(e=>e.style.opacity=!k||ps.has(e.dataset.hp)?1:.2);
+const FD=['bright, zesty and uplifting','clean, airy and watery','soft, romantic and flowery','sweet, warm and dessert-like','dry, earthy and smoky','rich, warm and resinous','soft, clean and skin-like'],LY={t:'top note: the bright first impression, smelled in the first few minutes',h:'heart note: the main character, smelled once the top fades',b:'base note: the lasting trail that stays on skin for hours'},B=x=>`<b>${esc(x)}</b>`,L=a=>a.map(B).join(', ');
+let t='Hover over a perfume, a note or a family to see how they connect. Click to keep it selected.';
+if(k==='n'){const n=N[id],u=[...ps].map(x=>G.pobj[x].n);t=`${B(id)}: a ${F[n.f]} ingredient (${FD[n.f]}). It is a ${LY[n.l]}. ${u.length?'Used in '+L(u)+'.':'<b>Not used in any of your perfumes yet</b>, so it could be an opportunity.'}${gr>=0&&G.nu[id]&&G.nu[id][gr]?` In ${R[gr]} it is behind about ${fmt(G.nu[id][gr])} units sold.`:''}`}
+if(k==='p'){const o=G.pobj[id],x=y=>45-41*(y-4)/80,bd=[[4,31,'#fcd34d'],[31,58,'#f472b6'],[58,84,'#6366f1']],tri=bd.map(([a,b,c])=>`<polygon points="${x(a)},${a} ${90-x(a)},${a} ${90-x(b)},${b} ${x(b)},${b}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`).join(''),row=(l,c,a)=>`<div style="display:flex;gap:6px;align-items:center;height:27px;white-space:nowrap"><b style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);width:38px">${l}</b><span style="font-size:13px">${a.map(esc).join(', ')}</span></div>`;
+t=`<div style="font:600 15px var(--serif)">${esc(o.n)}</div><div style="font-size:12px;color:var(--mu);margin:2px 0 8px">${gr>=0?R[gr]+': <b>'+fmt(o.u[gr])+'</b> units':'<b>'+fmt(o.u.reduce((a,v)=>a+v,0))+'</b> units sold'}</div><div style="display:flex;gap:12px;align-items:center"><svg viewBox="0 0 90 88" width="84" height="82" aria-hidden="true">${tri}</svg><div>${row('Top','',o.t)}${row('Heart','',o.h)}${row('Base','',o.b)}</div></div>`}
+if(k==='f'){const tot=G.fs.reduce((a,v)=>a+v,0)||1,inuse=[...ns].filter(n=>G.np[n]),idle=[...ns].filter(n=>!G.np[n]);t=`${B(F[+id])} scents are ${FD[+id]}. They make up about <b>${Math.round(G.fs[+id]/tot*100)}%</b> of your portfolio${gr>=0?' in '+R[gr]:''}. In use: ${inuse.length?L(inuse):'none'}.${idle.length?' Not used yet: '+idle.join(', ')+'.':''} Click to zoom in.`}
+const gi=$('gi');if(gi)gi.innerHTML=t;GT=t}
+const hit=e=>e.target.closest&&e.target.closest('[data-hn],[data-hp],[data-hf]'),hk=t=>t.dataset.hn?'n':t.dataset.hp?'p':'f',hid=t=>t.dataset.hn||t.dataset.hp||t.dataset.hf;
+document.addEventListener('mouseover',e=>{const t=hit(e);if(t&&$('gi'))gset(hk(t),hid(t))});
+document.addEventListener('mouseout',e=>{if(!$('gi'))return;const r=e.relatedTarget;if(!(r&&r.closest&&r.closest('[data-hn],[data-hp],[data-hf]')))gset(GSEL&&GSEL.k,GSEL&&GSEL.id)});
+document.addEventListener('click',e=>{const t=hit(e);if(!t||!$('gi'))return;const k=hk(t),id=hid(t);GSEL=GSEL&&GSEL.k===k&&GSEL.id===id?null:{k,id};gset(GSEL&&GSEL.k,GSEL&&GSEL.id)});
+
+(()=>{let tp=null;const LS={t:'top note (first impression)',h:'heart note (main character)',b:'base note (lasting trail)'},tgt=e=>e.target.closest&&e.target.closest('.gsvg [data-hn],.gsvg [data-hp],.gsvg [data-hf],.gsvg .ln,[data-tip]'),
+hide=()=>{if(tp)tp.style.display='none'};
+document.addEventListener('mousemove',e=>{const t=tgt(e);if(!t){hide();return}
+let h='',plain=false;if(t.dataset.tip){h=t.dataset.tip;plain=true}else if(t.classList.contains('ln')){const p=GGD.pobj&&GGD.pobj[t.dataset.p],n=N[t.dataset.n];if(!p||!n){hide();return}h=`<b>${esc(p.n)}</b> uses <b>${esc(n.n)}</b>, a ${F[n.f]} ${LS[n.l]}. A thicker line means a bigger share of the formula.`}else h=GT;
+if(!h){hide();return}
+if(!tp){tp=document.createElement('div');tp.id='gtip';tp.setAttribute('role','tooltip');document.body.appendChild(tp)}
+if(plain)tp.textContent=h;else tp.innerHTML=h;tp.style.display='block';const w=tp.offsetWidth,ht=tp.offsetHeight;let x=e.clientX+18,y=e.clientY+18;if(x+w>innerWidth-8)x=e.clientX-w-18;if(y+ht>innerHeight-8)y=e.clientY-ht-18;tp.style.left=Math.max(8,x)+'px';tp.style.top=Math.max(8,y)+'px'});
+document.addEventListener('mouseleave',hide);document.addEventListener('scroll',hide,true);
+})();
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function post(){const v=$('v');if(!v)return;const gdx=v.querySelector('.gd');if(gdx){gdx.style.margin='26px 0 6px';v.appendChild(gdx)}
+if(!RM&&!WACT){v.classList.remove('vin');void v.offsetWidth;v.classList.add('vin')}
+if(WACT){wheelAnim();WACT=0}
+v.querySelectorAll('[title]').forEach(e=>{if(e.closest('svg'))return;e.dataset.tip=e.getAttribute('title');e.removeAttribute('title')});
+if(!RM)v.querySelectorAll('.kpi b,.ofloat>b,.kpi>div>b').forEach(el=>{const m=el.textContent.trim();if(!/^[\d,]+$/.test(m))return;const end=+m.replace(/,/g,''),t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/800),e=1-Math.pow(1-k,3);if(k<1){el.textContent=Math.round(end*e).toLocaleString('en-US');requestAnimationFrame(st)}else el.textContent=m};requestAnimationFrame(st)});
+v.querySelectorAll('table').forEach(tb=>{const rows=[...tb.rows];if(rows.length<4||!rows[0].cells[0]||rows[0].cells[0].tagName!=='TH')return;const hd=rows[0];[...hd.cells].forEach((th,ci)=>{th.classList.add('srt');th.tabIndex=0;th.title='';th.removeAttribute('title');th.dataset.tip='Click to sort';const go=ev=>{if(ev.type==='keydown'&&ev.key!=='Enter')return;const dir=th.dataset.d==='1'?-1:1;[...hd.cells].forEach(c=>{delete c.dataset.d;c.classList.remove('asc','dsc')});th.dataset.d=dir;th.classList.add(dir>0?'asc':'dsc');const val=r=>{const t=(r.cells[ci]?r.cells[ci].textContent:'').trim().replace(/[,%\s]/g,'');return t!==''&&!isNaN(t)?+t:t.toLowerCase()},body=rows.slice(1).sort((a,b)=>{const x=val(a),y=val(b);return(x>y?1:x<y?-1:0)*dir}),par=rows[1].parentNode;body.forEach(r=>par.appendChild(r))};th.onclick=go;th.onkeydown=go})});
+if('IntersectionObserver'in window&&!RM){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('rvi');io.unobserve(en.target)}}),{threshold:.08});v.querySelectorAll('.ins,.cta,.g2>div,.tw,.side').forEach(el=>{el.classList.add('rvp');io.observe(el)})}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fam]');if(!b||b.closest('.gsvg'))return;const i=+b.dataset.fam;S.fam=S.fam===i?-1:i;render()});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t.closest)return;if((e.key==='Enter'||e.key===' ')&&t.matches('[data-fam][role=button]')){e.preventDefault();t.click()}
+if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&t.matches('#tabs button')){const bs=[...document.querySelectorAll('#tabs button')],i=bs.indexOf(t),n=bs[(i+(e.key==='ArrowRight'?1:bs.length-1))%bs.length];n.click();setTimeout(()=>{const x=document.querySelector('#tabs button[aria-selected="true"]');if(x)x.focus()},0)}});
+document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('.tb,.prow');document.querySelectorAll('.tb.hl,.prow.hl').forEach(x=>x.classList.remove('hl'));if(!el)return;document.querySelectorAll('[data-b="'+el.dataset.b+'"]').forEach(x=>x.classList.add('hl'))});
+let SUG=[],SI=0;
+function gsug(q){q=q.trim().toLowerCase();const o=[];if(!q)return o;
+F.forEach((f,i)=>{if(f.toLowerCase().includes(q))o.push({l:f,t:'Family',f:i,s:-1,n:''})});
+WTX.forEach((a,fi)=>a.forEach((x,si)=>{if(typeof x!=='string'&&x[0].toLowerCase().includes(q))o.push({l:x[0],t:'Group · '+F[fi],f:fi,s:si,n:''})}));
+Object.keys(N).forEach(k=>{if(k.toLowerCase().includes(q)){const fx=N[k].f;o.push({l:k,t:'Note · '+F[fx],f:fx,s:WTX[fx].findIndex(x=>typeof x!=='string'&&x[1].includes(k)),n:k})}});
+return o.slice(0,7)}
+function gpick(x){if(!x)return;wcap();S.gz=x.f;S.gs=x.s;S.gn=x.n;render()}
+document.addEventListener('input',e=>{if(e.target.id!=='gsearch')return;const v=e.target.value,box=$('gsug');SUG=gsug(v);SI=0;if(!box)return;
+if(!v.trim()){box.hidden=true;return}
+box.innerHTML=SUG.length?SUG.map((x,i)=>`<button type="button" role="option" data-si="${i}" class="${i?'':'on'}">${esc(x.l)}<span>${esc(x.t)}</span></button>`).join(''):'<p>No match. Try a name like “rose”, “vanilla” or “woody”.</p>';box.hidden=false});
+document.addEventListener('keydown',e=>{if(e.target.id!=='gsearch')return;const box=$('gsug');
+if(e.key==='Escape'){e.target.value='';if(box)box.hidden=true;return}
+if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!SUG.length)return;e.preventDefault();SI=(SI+(e.key==='ArrowDown'?1:SUG.length-1))%SUG.length;box.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===SI));return}
+if(e.key==='Enter'){e.preventDefault();SUG=gsug(e.target.value);gpick(SUG[SI]||SUG[0])}});
+document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('#gsug button');if(b){e.preventDefault();gpick(SUG[+b.dataset.si]);return}const box=$('gsug');if(box&&!e.target.closest('.gsw'))box.hidden=true});
+const WCX=500,wpt=(r,a)=>[WCX+r*Math.sin(a*Math.PI/180),WCX-r*Math.cos(a*Math.PI/180)],
+wband=(r0,r1,a0,a1)=>{if(a1-a0>=360)a1=a0+359.9;const q=v=>v.toFixed(1),A=wpt(r1,a0),B=wpt(r1,a1),C=wpt(r0,a1),D=wpt(r0,a0),lg=a1-a0>180?1:0;return`M${q(A[0])} ${q(A[1])}A${r1} ${r1} 0 ${lg} 1 ${q(B[0])} ${q(B[1])}L${q(C[0])} ${q(C[1])}A${r0} ${r0} 0 ${lg} 0 ${q(D[0])} ${q(D[1])}Z`},
+WTX=[['Bergamot','Lemon','Grapefruit','Mandarin'],[['Aquatic',['Marine accord']],['Aromatic',['Mint']],['Green',['Green tea']]],[['White Floral',['Jasmine','Tuberose','Orange blossom']],'Rose','Iris'],['Vanilla','Tonka bean','Coffee','Caramel'],['Sandalwood','Cedar','Vetiver','Patchouli','Oud'],[['Spicy',['Saffron','Cardamom']],'Amber','Labdanum'],['White musk','Ambroxan']];
+let WM=[],WOLD=null,WACT=0;
+function wcap(){const sv=document.querySelector('.gsvg');WOLD=sv?{m:WM,h:sv.innerHTML}:null;WACT=1}
+function wheelAnim(){const sv=document.querySelector('.gsvg');if(!sv||!WOLD||RM){WOLD=null;return}
+const om=new Map(WOLD.m.map(a=>[a.key,a])),nm=new Map(WM.map(a=>[a.key,a])),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,L=(a,b,e)=>({r0:a.r0+(b.r0-a.r0)*e,r1:a.r1+(b.r1-a.r1)*e,a0:a.a0+(b.a0-a.a0)*e,a1:a.a1+(b.a1-a.a1)*e}),T=[];
+sv.querySelectorAll('[data-key]').forEach(el=>{const A=nm.get(el.dataset.key);if(!A)return;const Fm=om.get(A.key)||(A.par&&om.get(A.par))||null;T.push({el,p:el.querySelector(':scope>path'),from:Fm,to:A,inv:0})});
+sv.querySelectorAll('[data-fade]').forEach(el=>T.push({el,inv:0,fade:1}));
+const gh=document.createElementNS('http://www.w3.org/2000/svg','g');gh.setAttribute('pointer-events','none');gh.innerHTML=WOLD.h;sv.appendChild(gh);
+gh.querySelectorAll('[data-key]').forEach(el=>{const O=om.get(el.dataset.key);if(!O)return;const Tg=nm.get(O.key)||(O.par&&nm.get(O.par))||null;T.push({el,p:el.querySelector(':scope>path'),from:O,to:Tg,inv:1})});
+gh.querySelectorAll('[data-fade]').forEach(el=>T.push({el,inv:1,fade:1}));
+const t0=performance.now(),D=600,fr=now=>{const t=Math.min(1,(now-t0)/D),e=ease(t);T.forEach(x=>{x.el.style.opacity=x.inv?1-e:e;if(x.p&&x.from&&x.to){const g=L(x.from,x.to,e);x.p.setAttribute('d',wband(g.r0,g.r1,g.a0,g.a1))}});
+if(t<1)requestAnimationFrame(fr);else{gh.remove();T.forEach(x=>{if(!x.inv){x.el.style.opacity='';if(x.p&&x.to)x.p.setAttribute('d',wband(x.to.r0,x.to.r1,x.to.a0,x.to.a1))}})}};
+fr(t0);requestAnimationFrame(fr);WOLD=null}
+function graphv(){const m=S.role==='m',en=m?Object.values(T).flatMap((t,ci)=>t.p.map(p=>({p,ci}))):T[S.role].p.map(p=>({p,ci:0})),cx=500,RN=330,SL=360/34,cols=['#ff6b6b','#d8c08a','#7aa2c8','#c78bd8'],f1=v=>v.toFixed(1),gr=S.gr,mxr=Math.max(1,...en.map(e=>gr<0?sum(e.p.u):e.p.u[gr])),ws=p=>(gr<0?sum(p.u):p.u[gr])/mxr,un=p=>gr<0?sum(p.u):p.u[gr];
+const used={},fs=Array(7).fill(0),famMid=Array(7).fill(0),gzA=S.gz;GGD={all:Object.keys(N),np:{},pn:{},pobj:{},gr,fs,nu:noteU([{p:en.map(e=>e.p)}])};GSEL=null;
+en.forEach(({p})=>{GGD.pobj[p.id]=p;GGD.pn[p.id]=nw(p).map(([n])=>n.n);nw(p).forEach(([n,w])=>{used[n.n]=(used[n.n]||0)+w*ws(p);fs[n.f]+=w*ws(p);(GGD.np[n.n]=GGD.np[n.n]||[]).push(p.id)})});
+const rd=Math.PI/180,RH=150,F1=156,F2=312,N1=318,N2=462,pt=wpt,band=wband,
+hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mw=(h,t)=>{const B=S.mode==='dark'?(S.ui==='sage'?[21,35,29]:[24,28,48]):[255,255,255];return`rgb(${hx(h).map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`},
+mxU=Math.max(1e-9,...Object.values(used)),NT=u=>.88-.82*Math.pow(Math.min(u/mxU,1),.55),TX=WTX,IW=x=>typeof x==='string'?1:1+.5*(x[1].length-1),IN=x=>typeof x==='string'?[x]:x[1],IU=x=>Math.max(0,...IN(x).map(n=>used[n]||0)),SW=a=>a.reduce((t,x)=>t+IW(x),0),
+STK='stroke:var(--s);stroke-width:2.4px',gsA=S.gs,selN=S.gn,M=[],
+reg=(key,r0,r1,a0,a1,par,hid)=>{M.push({key,r0,r1,a0,a1:a1-a0>=360?a0+359.9:a1,par,hid})},
+rl=(name,r,a0,a1)=>{const m=(a0+a1)/2,p=pt(r,m),rot=m<180?m-90:m+90,w=r*(a1-a0)*rd,fs=w>=140?18:w>=34?15:11,wd=name.split(' '),two=wd.length>1&&name.length>10,h=Math.ceil(wd.length/2),ls=two?[wd.slice(0,h).join(' '),wd.slice(h).join(' ')]:[name];return`<text transform="translate(${f1(p[0])},${f1(p[1])}) rotate(${f1(rot)})" text-anchor="middle" style="fill:var(--tx);font:500 ${fs}px var(--serif);pointer-events:none">${two?`<tspan x="0" dy="-.3em">${esc(ls[0])}</tspan><tspan x="0" dy="1.05em">${esc(ls[1])}</tspan>`:`<tspan x="0" dy=".33em">${esc(ls[0])}</tspan>`}</text>`},
+tl=(id,r,a0,a1,txt,fs,col)=>{if(a1-a0>=360)a1=a0+359.9;const m=(a0+a1)/2,bot=m>90&&m<270,rr=bot?r+fs*.35:r-fs*.35,A=pt(rr,a0),B=pt(rr,a1),lg=a1-a0>180?1:0,d=bot?`M${f1(B[0])} ${f1(B[1])}A${rr} ${rr} 0 ${lg} 0 ${f1(A[0])} ${f1(A[1])}`:`M${f1(A[0])} ${f1(A[1])}A${rr} ${rr} 0 ${lg} 1 ${f1(B[0])} ${f1(B[1])}`;return`<path id="${id}" d="${d}" fill="none"/><text style="fill:${col};font:600 ${fs}px var(--sans);letter-spacing:.19em;text-transform:uppercase;pointer-events:none"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${esc(txt)}</textPath></text>`},
+noteArc=(key,n,r0,r1,a0,a1,fill,lab,par,act)=>{reg(key,r0,r1,a0,a1,par);return`<g class="nn${selN===n?' sel':''}" data-key="${esc(key)}" data-hn="${esc(n)}" data-f="${N[n].f}" data-u="${used[n]?1:0}" ${act} style="cursor:pointer"><path d="${band(r0,r1,a0,a1)}" style="fill:${fill};${STK}"/>${lab}</g>`},
+subArc=(key,f,i,it,r0,r1,a0,a1,fill,lab,par)=>{reg(key,r0,r1,a0,a1,par);const ks=IN(it),inu=ks.filter(k=>used[k]).length;return`<g class="sn" data-key="${esc(key)}" data-hs="${ks.map(esc).join('|')}" data-f="${f}" data-a="gs" data-k="${i}" data-tip="${esc(F[f]+' › '+it[0]+': '+ks.join(', ')+'. '+(inu?inu+' of '+ks.length+' in use.':'Not used yet.')+' Click to open.')}" style="cursor:pointer"><path d="${band(r0,r1,a0,a1)}" style="fill:${fill};${STK}"/>${lab}</g>`};
+const nn=en.length,rp=nn<4?45:nn<7?88:nn<11?102:112,mu=Math.max(1,...en.map(e=>un(e.p))),pp=en.map((e,k)=>{const a=(-90+k*360/nn)*Math.PI/180;return{x:cx+(nn>1?rp*Math.cos(a):0),y:cx+(nn>1?rp*Math.sin(a):0)}});
+let arcs='',fl='',nt='',pn='',pos={},ln=`<circle cx="${cx}" cy="${cx}" r="492" style="fill:var(--stg)"/>`+(gzA<0?`<circle cx="${cx}" cy="${cx}" r="${RH}" style="fill:var(--s)"/>`:'');
+const gsel=n=>`data-a="gsel" data-k="${esc(n)}"`;
+if(gzA<0){const sec=360/7;TX.forEach((items,f)=>{const tw=SW(items);let a=f*sec;reg('f'+f,F1,F2,f*sec,(f+1)*sec);
+arcs+=`<g class="arcp" data-key="f${f}" data-hf="${f}" data-f="${f}" data-a="gz" data-k="${f}" style="cursor:pointer"><path d="${band(F1,F2,f*sec,(f+1)*sec)}" style="fill:${FC[f]};${STK}"/>${tl('gf'+f,(F1+F2)/2,f*sec,(f+1)*sec,F[f],22,TC[f])}</g>`;
+items.forEach((it,i)=>{const w=IW(it)/tw*sec,a0=a,a1=a+w;a=a1;const u=IU(it),fill=mw(FC[f],NT(u)+(i%2?.02:0)),m=IN(it);m.forEach((n,j)=>{pos[n]=a0+(j+.5)/m.length*w});
+if(typeof it==='string')nt+=noteArc('n:'+it,it,N1,N2,a0,a1,fill,rl(it,(N1+N2)/2,a0,a1),'f'+f,`data-a="gnote" data-k="${esc(it)}" data-f="${f}"`);else nt+=subArc('s:'+f+':'+i,f,i,it,N1,N2,a0,a1,fill,rl(it[0],(N1+N2)/2,a0,a1),'f'+f)})})}
+else if(gsA<0){const items=TX[gzA],tw=SW(items);let a=0;reg('f'+gzA,F1,F2,0,360,'',true);items.forEach((it,i)=>{const w=IW(it)/tw*360,a0=a,a1=a+w;a=a1;const u=IU(it),m=IN(it),inF=mw(FC[gzA],u?0:.28),name=typeof it==='string'?it:it[0],lab=tl('gi'+i,(F1+F2)/2,a0,a1,name,w>40?20:15,TC[gzA]);
+if(typeof it==='string')arcs+=noteArc('n:'+it,it,F1,F2,a0,a1,inF,lab,'f'+gzA,gsel(it));else{arcs+=subArc('s:'+gzA+':'+i,gzA,i,it,F1,F2,a0,a1,inF,lab,'f'+gzA);const k=m.length;m.forEach((n,j)=>{const b0=a0+j*w/k,b1=b0+w/k,uu=used[n]||0;nt+=noteArc('n:'+n,n,N1,N2,b0,b1,mw(FC[gzA],NT(uu)+(j%2?.02:0)),rl(n,(N1+N2)/2,b0,b1),'s:'+gzA+':'+i,gsel(n))})}})}
+else{const it=TX[gzA][gsA],ks=IN(it),k=ks.length,sk='s:'+gzA+':'+gsA;reg(sk,F1,F2,0,360,'f'+gzA,true);ks.forEach((n,j)=>{const a0=j*360/k,a1=a0+360/k,u=used[n]||0;arcs+=noteArc('n:'+n,n,F1,F2,a0,a1,mw(FC[gzA],u?0:.28),tl('gn'+j,(F1+F2)/2,a0,a1,n,k<4?22:k<8?16:13,(S.mode==='dark'&&!u)?'var(--tx)':TC[gzA]),sk,gsel(n))})}
+if(gzA>=0){const hn=gsA>=0?(typeof TX[gzA][gsA]==='string'?TX[gzA][gsA]:TX[gzA][gsA][0]):F[gzA];pn+=`<g data-a="gback" style="cursor:pointer" role="button" aria-label="Back one level"><circle cx="${cx}" cy="${cx}" r="${RH}" style="fill:var(--s)"/><text x="${cx}" y="${cx-14}" text-anchor="middle" style="fill:var(--mu);font:500 15px var(--sans);letter-spacing:.22em">&#8593; BACK</text><text x="${cx}" y="${cx+36}" text-anchor="middle" style="fill:var(--tx);font:500 ${hn.length>9?32:46}px var(--serif)">${esc(hn)}</text></g>`}
+WM=M;
+en.forEach(({p},k)=>nw(p).forEach(([n,w])=>{if(gzA>=0||pos[n.n]==null)return;const a=pp[k],e=pt(RH,pos[n.n]),mx=(a.x+e[0])/2*.7+cx*.3,my=(a.y+e[1])/2*.7+cx*.3;ln+=`<path class="ln" data-p="${p.id}" data-n="${n.n}" data-f="${n.f}" d="M${f1(a.x)} ${f1(a.y)}Q${f1(mx)} ${f1(my)} ${f1(e[0])} ${f1(e[1])}" fill="none" stroke="${FC[n.f]}" stroke-width="${f1(.8+w*ws(p)*7)}" style="opacity:.85"/>`}));
+if(gzA<0)en.forEach(({p,ci},k)=>{const r=(nn>8?7:9)+(nn>8?9:12)*Math.sqrt(un(p)/mu),a=pp[k],ly=nn>6&&k%2?a.y-r-8:a.y+r+17;pn+=`<g class="pp" data-hp="${p.id}" style="cursor:pointer"><circle cx="${f1(a.x)}" cy="${f1(a.y)}" r="${f1(r)}" fill="var(--tx)" style="stroke:${cols[ci%4]};stroke-width:4px"/><text x="${f1(a.x)}" y="${f1(ly)}" text-anchor="middle" style="fill:var(--tx);font:600 12px var(--sans);paint-order:stroke;stroke:var(--s);stroke-width:5px;stroke-linejoin:round">${esc(p.n)}</text></g>`});
+const fsum=sum(fs)||1,hi=fs.indexOf(Math.max(...fs)),lo=F.filter((f,i)=>fs[i]/fsum<.06),nu=Object.keys(used).length,t=m?null:T[S.role];let gtr='';
+const FDG=['Bright, zesty and uplifting. The sparkle at the start of a fragrance.','Clean, airy and watery. Fresh notes feel like cool air and open water.','Soft, romantic and flowery. The largest family in perfumery.','Sweet, warm and dessert-like. Comforting notes that linger.','Dry, earthy and smoky. Woods give a fragrance its backbone.','Rich, warm and resinous. Amber and spice add depth and glow.','Soft, clean and skin-like. Musks make a scent feel close and calm.'],LYD={t:'A top note: the bright first impression, smelled in the first few minutes.',h:'A heart note: the main character, smelled once the top fades.',b:'A base note: the lasting trail that stays on skin for hours.'},
+ns2=Object.values(N).filter(n=>n.f===gzA),itS=gzA>=0&&gsA>=0?TX[gzA][gsA]:null,nm1=gzA>=0&&selN&&N[selN]&&N[selN].f===gzA?N[selN]:null,dot=`<i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${gzA>=0?FC[gzA]:'#999'};margin-right:8px"></i>`,
+chip=(a,k,fx,t)=>`<button class="chip" data-a="${a}" data-k="${esc(String(k))}"${fx!==''?` data-f="${fx}"`:''} style="cursor:pointer;border:0">${esc(t)}</button>`,
+fcard=gzA<0?'':nm1?`<div class="fcard"><p class="eyebrow" style="margin:0 0 6px">${dot}${F[gzA]}${itS?' &rsaquo; '+esc(itS[0]):''}</p><h2 style="margin:0 0 6px;font-size:30px">${esc(nm1.n)}</h2><p class="mu" style="margin:0 0 10px">${LYD[nm1.l]}</p><p style="margin:0 0 10px">${(GGD.np[nm1.n]||[]).length?'Used in '+(GGD.np[nm1.n]).map(id=>'<b>'+esc(GGD.pobj[id].n)+'</b>').join(', ')+'.':'<b>Not used in any of your perfumes yet</b>, so it could be an opportunity.'}${gr>=0&&GGD.nu[nm1.n]&&GGD.nu[nm1.n][gr]?` In ${R[gr]} it is behind about ${fmt(GGD.nu[nm1.n][gr])} units sold.`:''}</p>${chip('gsel',nm1.n,'','Close note')}</div>`:itS?`<div class="fcard"><p class="eyebrow" style="margin:0 0 6px">${dot}${F[gzA]} subcategory</p><h2 style="margin:0 0 6px;font-size:30px">${esc(itS[0])}</h2><p class="mu" style="margin:0 0 10px">Part of the ${F[gzA]} family. <b>${IN(itS).filter(n=>used[n]).length} of ${IN(itS).length}</b> notes in use. Click a note to read about it.</p><div style="display:flex;flex-wrap:wrap;gap:6px">${IN(itS).map(n=>chip('gsel',n,'',n)).join('')}</div></div>`:`<div class="fcard"><p class="eyebrow" style="margin:0 0 6px">${dot}Family</p><h2 style="margin:0 0 6px;font-size:30px">${F[gzA]}</h2><p class="mu" style="margin:0 0 10px">${FDG[gzA]}</p><p style="margin:0 0 10px"><b>${ns2.filter(n=>used[n.n]).length} of ${ns2.length}</b> notes in use, <b>${pc(fs[gzA]/fsum)}</b> of your portfolio${gr>=0?' in '+R[gr]:''}.</p><p class="eyebrow" style="margin:0 0 6px">Inside ${F[gzA]}</p><div style="display:flex;flex-wrap:wrap;gap:6px">${TX[gzA].map((x,i)=>typeof x==='string'?chip('gsel',x,'',x):chip('gs',i,gzA,x[0])).join('')}</div></div>`;
+
+return`<div class="gl2"><div class="gcol"><div class="gbar"><div class="bc" role="navigation" aria-label="Wheel level"><button class="${gzA<0?'on':''}" data-a="gz" data-k="-1">All families</button>${gzA>=0?`<span>&#8250;</span>${gsA>=0?`<button data-a="gz" data-k="${gzA}">${F[gzA]}</button><span>&#8250;</span><b>${esc(typeof TX[gzA][gsA]==='string'?TX[gzA][gsA]:TX[gzA][gsA][0])}</b>`:`<b>${F[gzA]}</b>`}`:''}</div><div class="gsw"><input id="gsearch" type="search" placeholder="Search e.g. rose, vanilla…" aria-label="Search a note, group or family" autocomplete="off"><div id="gsug" role="listbox" hidden></div></div></div><div class="gw"><svg class="gsvg" viewBox="4 4 992 992" role="img" aria-label="Olfactory graph: a fragrance wheel with your perfumes in the centre, a ring of fragrance families, and an outer ring of subcategories and notes"><g${gtr?` transform="${gtr}"`:''}><g data-fade>${ln}</g>${arcs}${nt}<g data-fade>${pn}</g></g></svg></div></div><div class="gside">${fcard}<p class="eyebrow" style="margin-top:0">Olfactory graph</p><div class="hero"><div><h1>${m?'All client fragrances and their notes':esc(t.name)+': how your fragrances are built'}</h1><p class="lead">${gr<0?'Each dark circle in the middle is one of your perfumes. The lines show which ingredients (notes) it is made from, grouped by scent family. Hover over anything for a plain explanation.':'Showing what sells in '+R[gr]+'. Thicker lines and darker notes mean more units sold there.'}</p></div><div></div></div>
+<div class="ctl"><label>Show sales in<select data-s="gr"><option value="-1">All regions</option>${R.map((r,i)=>`<option value="${i}"${i===gr?' selected':''}>${r}</option>`).join('')}</select></label></div>
+<div class="gl">${F.map((f,i)=>`<button data-hf="${i}"><i style="background:${FC[i]}"></i>${f}</button>`).join('')}${m?Object.values(T).map((x,i)=>`<span class="mu"><i style="display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 6px 0 8px;background:${cols[i%4]}"></i>${esc(x.name)}</span>`).join(''):''}</div>
+
+<div class="gi" id="gi" aria-live="polite">Hover over a perfume, a note or a family to see how they connect. Click to keep it selected.</div>
+<div class="how"><span><i style="width:18px;height:18px"></i>Inner circles = perfumes (bigger = more units sold)</span><span>Coloured ring = fragrance families</span><span>Outer ring = notes (darker = sold more)</span><span>Pale notes = not used yet</span><span>Click a family wedge to zoom in</span></div>
+<div class="zb"><section class="ins"><h3 style="margin-top:0">Where the portfolio is heavy or light</h3><ul class="c"><li><b>Heaviest family.</b> ${F[hi]}, ${pc(fs[hi]/fsum)} of the weight${gr>=0?' in '+R[gr]:''}.</li><li><b>Light or missing.</b> ${lo.length?lo.join(', '):'None, every family is covered.'}</li><li><b>Notes in use.</b> ${nu} of ${Object.keys(N).length}.</li></ul></section><section class="cta"><p class="eyebrow">Fill the gaps</p><h3 style="margin-top:0">${m?'Suggest a fragrance to a client':'Find notes your portfolio is missing'}</h3><p class="mu">${m?'Build a concept from the notes in demand and send it to the client.':'Our ideas tool suggests top, heart and base notes where demand is high and your portfolio is thin.'}</p><button class="pb" data-a="tab" data-k="${m?'comp':'idea'}">${m?'Compose an idea':'Explore new ideas'}</button></section></div></div></div>`}
+let LIVE=true,FEED=[],RIP=[],U=null;
+const STP=['Safety check','Reading file','Mapping columns','Checking data','Ready to review'],SYN={perfume:['perfume','product','item','sku','name','description','fragrance'],region:['region','city','market','ship','location','territory'],units:['units','qty','quantity','pcs','volume']};
+function lev(){const pool=Object.entries(T).flatMap(([k,t])=>t.p.map(p=>({k,t,p}))),c=pool[Math.floor(Math.random()*pool.length)],p=c.p;let x=Math.random()*sum(p.u),j=0;while(j<p.u.length-1&&(x-=p.u[j])>0)j++;
+const u=5+Math.floor(Math.random()*36);p.u[j]+=u;FEED.unshift({time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),k:c.k,c:c.t.name,p:p.n,j,u});FEED=FEED.slice(0,30);RIP.push({j,k:c.k,t0:performance.now()})}
+function livePatch(){const ae=document.activeElement,typing=ae&&ae.closest&&ae.closest('#v')&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName);
+if(S.tab==='map'){const d=document.createElement('div');d.innerHTML=mapv();['.kpi','.side','.ins','.cta','#lf'].forEach(q=>{const a=document.querySelector(q),b=d.querySelector(q);if(a&&b&&a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML})}
+}
+for(let i=0;i<18;i++)lev();RIP=[];
+setInterval(()=>{if(LIVE&&!document.hidden){lev();livePatch()}},2800);
+function csv(tx){const rows=[];let r=[],c='',q=0;for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch==='"'){if(tx[i+1]==='"'){c+='"';i++}else q=0}else c+=ch}else if(ch==='"')q=1;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&tx[i+1]==='\n')i++;r.push(c);c='';if(r.some(z=>z.trim()))rows.push(r);r=[]}else c+=ch}r.push(c);if(r.some(z=>z.trim()))rows.push(r);return rows}
+const guess=h=>{const m={};Object.keys(SYN).forEach(f=>{const i=h.findIndex(x=>SYN[f].some(s=>x.toLowerCase().includes(s)));m[f]=i<0?'':String(i)});return m};
+function startUp(f){if(!f)return;const ext=f.name.split('.').pop().toLowerCase();U={name:f.name,size:f.size,step:0,map:{},head:[],data:[]};
+if(f.size>5242880){U.err='The file is over 5 MB.';return upui()}
+if(!['csv','xlsx','pdf'].includes(ext)){U.err='This file type is not accepted. Send a CSV, Excel or PDF file.';return upui()}
+if(ext!=='csv'){U.notice='In the live product, Excel and PDF files are read by our document service and matched the same way. This demo reads CSV files only.';U.step=3;return upui()}
+upui();f.text().then(tx=>{const a=csv(tx);U.head=a[0]||[];U.data=a.slice(1,5001);U.map=guess(U.head);[1,2,3,4].forEach((st,i)=>setTimeout(()=>{if(U&&U.name===f.name){U.step=st;if(st>=2)uprun();upui()}},450*(i+1)))})}
+function uprun(){if(!U||!U.data)return;const m=U.map,t=T[S.role],ok=[],bad=[],ix=f=>m[f]===''||m[f]===undefined?-1:+m[f];
+U.data.forEach((r,i)=>{const pn=(r[ix('perfume')]||'').trim(),rn=(r[ix('region')]||'').trim(),us=String(r[ix('units')]||'').replace(/[, ]/g,''),u=+us,pl=pn.toLowerCase(),
+p=t.p.find(x=>x.id.toLowerCase()===pl||x.n.toLowerCase()===pl||(pl&&pl.includes(x.n.toLowerCase()))),j=R.findIndex(x=>x.toLowerCase()===rn.toLowerCase());
+if(!p)bad.push([i+2,'Unknown perfume “'+pn+'”']);else if(j<0)bad.push([i+2,'Unknown city “'+rn+'”']);else if(us===''||!isFinite(u)||u<0)bad.push([i+2,'Units is not a number']);else ok.push({p,j,u:Math.round(u)})});U.ok=ok;U.bad=bad}
+function upsave(){if(!U||!U.ok)return;const g={};U.ok.forEach(o=>{const k=o.p.id+'|'+o.j;g[k]=g[k]||{p:o.p,j:o.j,u:0};g[k].u+=o.u});Object.values(g).forEach(o=>o.p.u[o.j]=o.u);
+S.msg=`<p class="msg"><span class="chip ok">Saved</span> ${Object.keys(g).length} perfume and city figures were updated from ${esc(U.name)}.</p>`;U=null}
+function upHTML(){if(!U)return S.msg||'';
+let b=`<div class="up"><b>${esc(U.name)}</b> <span class="mu">${Math.max(1,Math.round(U.size/1024))} KB</span><ul class="stp">${STP.map((x,i)=>{const dn=U.step>i||(i===STP.length-1&&U.step>=i);return`<li class="${dn?'dn':U.step===i?'cur':''}">${dn?'✓':U.step===i?'…':'○'} ${x}</li>`}).join('')}</ul>`;
+if(U.err)b+=`<div class="bar" style="background:var(--badbg);color:var(--bad)">${esc(U.err)}</div>`;
+if(U.notice)b+=`<div class="bar">${esc(U.notice)}</div>`;
+if(U.step>=4&&U.ok){const sel=f=>`<select data-um="${f}"><option value="">Not found</option>${U.head.map((h,i)=>`<option value="${i}"${String(U.map[f])===String(i)?' selected':''}>${esc(h)}</option>`).join('')}</select>`;
+b+=`<h3>Check the column match</h3><div class="ctl"><label>Perfume ${sel('perfume')}</label><label>City ${sel('region')}</label><label>Units ${sel('units')}</label></div><p><span class="chip ok">${U.ok.length} rows ready</span> ${U.bad.length?`<span class="chip wn">${U.bad.length} need attention</span>`:''}</p>`;
+if(U.bad.length)b+=`<ul class="c">${U.bad.slice(0,4).map(x=>`<li>Row ${x[0]}: ${esc(x[1])}</li>`).join('')}${U.bad.length>4?`<li class="mu">and ${U.bad.length-4} more</li>`:''}</ul>`;
+b+=`<div class="tw"><table><tr><th>Perfume</th><th>City</th><th>Units</th></tr>${U.ok.slice(0,5).map(o=>`<tr><td>${esc(o.p.n)}</td><td>${R[o.j]}</td><td>${fmt(o.u)}</td></tr>`).join('')}</table></div><p class="mu">Saving replaces the numbers for each perfume and city found in this file.</p><button class="pb" data-a="upok"${U.ok.length?'':' disabled'}>Confirm and save</button> <button data-a="upno">Cancel</button>`}
+return b+'</div>'}
+function upui(){const e=$('upc');if(e)e.innerHTML=upHTML()}
+try{if(localStorage.getItem('cs-mode')==='dark')S.mode='dark'}catch(e){}
+function render(){applyStyle();document.documentElement.dataset.ui=S.ui;document.documentElement.dataset.theme=S.mode;$('ds').innerHTML='<span>Design option</span>'+[['maison','1 · Maison'],['sage','2 · Sage']].map(([k,l])=>`<button class="chip" data-a="ui" data-k="${k}" aria-pressed="${S.ui===k}">${l}</button>`).join('')+'<span style="margin-left:18px">Mode</span>'+[['light','☀ Light'],['dark','☾ Dark']].map(([k,l])=>`<button class="chip" data-a="mode" data-k="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('');$('lvb').innerHTML=`<span class="pulse${LIVE?'':' off'}"></span>${LIVE?'Live':'Paused'}`;const m=S.role==='m',tb=m?[['map','Overview'],['graph','Olfactory graph'],['ins','Insights'],['cl','Clients'],['comp','Compose ideas']]:[['map','Overview'],['graph','Olfactory graph'],['port','My fragrances'],['works','Sales by region'],['idea','New ideas']];
+$('tabs').innerHTML=tb.map(([k,l])=>`<button role="tab" aria-selected="${k===S.tab}" data-a="tab" data-k="${k}">${l}</button>`).join('');$('cta').textContent=m?'Compose an idea':'Upload your data';$('cta').dataset.k=m?'comp':'works';$('v').innerHTML=S.tab==='map'?mapv():S.tab==='graph'?graphv():m?mv():cv();if(S.tab==='map')mapInit();if(S.tab==='graph')gset(null);post()}
+document.addEventListener('change',e=>{const el=e.target;
+if(el.id==='up'){startUp(el.files[0]);return}
+if(el.dataset.um){U.map[el.dataset.um]=el.value;uprun();upui();return}
+const k=el.dataset.s;if(!k)return;
+if(k==='share'){T[S.role].share=el.checked;render();return}
+S[k]=el.value!==''&&!isNaN(el.value)?+el.value:el.value;S.msg='';if(k==='role')S.tab='map';render()});
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a]'),a=t&&t.dataset.a;if(!a)return;
+if(a==='sty'){S.sty=t.dataset.k;S.msg=''}
+if(a==='pf'){S.pid=e.target.closest('[data-a]').dataset.k;render();return}
+if(a==='tab'){S.tab=t.dataset.k;S.msg='';}
+if(a==='zoomc'){V.cx=GP[S.j][0];V.cy=GP[S.j][1];V.k=6}
+if(a==='upok')upsave();
+if(a==='upno')U=null;
+if(a==='live')LIVE=!LIVE;
+if(a==='ui'){S.ui=t.dataset.k}
+if(a==='mode'){S.mode=t.dataset.k;try{localStorage.setItem('cs-mode',S.mode)}catch(e){}}
+if(a==='gz'||a==='gs'||a==='gnote'||a==='gback')wcap();
+if(a==='gz'){S.gz=+t.dataset.k;S.gs=-1;S.gn=''}
+if(a==='gs'){S.gz=+t.dataset.f;S.gs=+t.dataset.k;S.gn=''}
+if(a==='gnote'){S.gz=+t.dataset.f;S.gs=-1;S.gn=t.dataset.k}
+if(a==='gsel')S.gn=S.gn===t.dataset.k?'':t.dataset.k;
+if(a==='gback'){if(S.gs>=0)S.gs=-1;else S.gz=-1;S.gn=''}
+if(a==='sample'){T[S.role].p.forEach(p=>p.u=p.u.map((v,i)=>Math.round(v*(0.6+((i*3+p.id.charCodeAt(2))%9)/10))));S.msg='<p class="msg"><span class="chip ok">Sample applied</span> The charts now use the new numbers.</p>'}
+if(a==='req'){reqs.push({from:T[S.role].name,c:S.last});S.msg='<p class="msg"><span class="chip ok">Sent</span> Our team can see this request.</p>'}
+if(a==='send'){inbox[S.cc].push(S.last);S.msg='<p class="msg"><span class="chip ok">Sent</span> The client sees it under Inspiration.</p>'}
+render()});
+$('rl').innerHTML=Object.keys(T).map(k=>`<option value="${k}">Client: ${T[k].name}</option>`).join('')+'<option value="m">Manufacturer (our team)</option>';
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# Client Studio: project handoff (for Claude Code)
+
+## What this is
+"Client Studio" is a perfume-manufacturing **client portal + manufacturer dashboard**, built as a single-file interactive prototype: `olfactory-portal.html` (~94 KB, ~478 lines, vanilla JS, no build step, no framework). All data is sample/demo data embedded in the file. Nothing is saved or sent anywhere.
+
+- Published prototype (Claude artifact): https://claude.ai/artifact/TRecUtj2tjTxFA6oMGdkv4 (version 38 at time of writing)
+- Owner: Madhavi (Chotu). Prefers direct, concise answers and complete, ready-to-use code files (not partial diffs).
+- Reference sites she asked to match: https://everfumed.com/interactive/ and https://everfumed.com/fragrance-wheel/ (wheel look and drill-down animation).
+
+## Files
+| File | Purpose |
+|---|---|
+| `olfactory-portal.html` | The whole app. Edit this. |
+| `sample-sales-upload.csv`, `upload-A/B/C-*.csv` | Test uploads (columns: Perfume, City, Units). A boosts sweet notes, B fresh notes, C woody/amber (Oud Noir). |
+| `client-portal.html` | Older earlier version, not in use. |
+
+## Roles and tabs
+Role switch in header (`S.role`): `t1/t2/t3` = three client tenants (default `t1` Aroma Retail Ltd), `m` = manufacturer.
+- **Client tabs:** Overview (map) · Olfactory graph · My fragrances · Sales by region · New ideas
+- **Manufacturer tabs:** Overview · Olfactory graph · Insights · Clients · Compose ideas
+- Header: Live pause/resume, role select, "Upload your data". Top strip: Design option (Maison / Sage) and Mode (Light / Dark).
+
+## Architecture (all in one `<script>`)
+- Global state `S`: `mode, role, tab, fam, gr, hs, ui, gz, gs, gn, j, pid, sty, min, cc, cj, msg, last`.
+  - `gz` = zoomed family index (-1 none), `gs` = zoomed subcategory index, `gn` = selected note, `j` = selected city index, `pid` = selected perfume id, `fam` = selected family filter, `gr` = region filter for graph.
+- `render()` rebuilds the header chips and the current tab view into `#v`, then calls `post()` (count-up numbers, `[title]` to `data-tip`, sortable tables, scroll reveal, moves the `.gd` guide strip to the end of the page, wheel animation, listeners).
+- View functions: `mapv` (Overview), `graphv` (wheel), `cv` (client tabs port/works/idea), `mv` (manufacturer tabs), plus helpers `heat, radar, scat, pyr, mix, concept, ideas, GD`.
+- **Data:** `N` (27 notes: name, family f, layer l = t/h/b, weight w, intensity i), `F` (7 families: Citrus, Fresh, Floral, Gourmand, Woody, Amber, Musk), `FC` family colours, `R` (14 cities), `MKT` (demand per city per family, sample benchmark), `T` tenants with perfumes (`id, n, t/h/b notes, u[] units per city`).
+- Helpers: `nw(p)` note weights (top .2, heart .3, base .5), `fw` family weights per perfume, `port(t)` portfolio mix, `heav` strength, `pos(p)` map position (warmth, intensity).
+- Event handling: one delegated click handler using `e.target.closest('[data-a]')`. Actions: tab, ui, mode, gz, gs, gnote, gsel, gback, zoomc, pf (pick perfume), sty, live, sample, upok, upno, req, send. Second handler for graph hover/select (`[data-hn],[data-hp],[data-hf]` via `gset`). Tooltip IIFE shows `#gtip` for graph items and any `[data-tip]` (tooltip text is plain text, not HTML).
+- Live feed: a timer adds simulated orders; `livePatch()` only updates the Overview. It must not re-render other tabs (it caused flicker).
+
+## Olfactory wheel (hardest part)
+- SVG, viewBox `4 4 992 992`, centre 500. Rings: hub r150, family ring 156–312, notes ring 318–462. Angles are measured clockwise from the top.
+- 3 drill levels like Everfumed: overview (7 equal family sectors, subcategory arcs and note arcs outside), family zoom (`S.gz`), subcategory zoom (`S.gs`). Hub click = back one level (`gback`). Breadcrumb `.bc` (a div, not `<nav>`).
+- Taxonomy `WTX`: Citrus (Bergamot, Lemon, Grapefruit, Mandarin) · Fresh (Aquatic[Marine accord], Aromatic[Mint], Green[Green tea]) · Floral (White Floral[Jasmine, Tuberose, Orange blossom], Rose, Iris) · Gourmand (Vanilla, Tonka bean, Coffee, Caramel) · Woody (Sandalwood, Cedar, Vetiver, Patchouli, Oud) · Amber (Spicy[Saffron, Cardamom], Amber, Labdanum) · Musk (White musk, Ambroxan). This grouping is my own, not Everfumed's; Everfumed has 6 families (has Incense, we do not).
+- Animation: `graphv()` builds a model array `WM` of arcs (key, r0, r1, a0, a1, par, hid). `wcap()` stores the old SVG + model before navigation; `wheelAnim()` morphs new arcs from old/parent geometry (~600 ms easeInOutCubic) and cross-fades the old layer. Keys: `f<i>`, `n:<name>`, `s:<f>:<i>`.
+- Note shading: `used[note]` is weighted by each perfume's **units** (`ws`), shading `NT()` is scaled to the best note. So uploads change the ring colours.
+- Search box: suggestion dropdown (families, groups, notes) via `gsug/gpick`.
+- Hover on a perfume circle shows a Top/Heart/Base triangle in the tooltip.
+
+## Upload flow
+`startUp → uprun → upHTML → upsave`. Header matching via `SYN` synonyms (perfume/product/sku, city/region/market, units/qty). Preview + column mapping + "Confirm and save" replaces units for each matched perfume + city. CSV parsed by `csv()`. Safety/validation steps are simulated.
+
+## Theming
+CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` on `<html>` (four looks). Mode stored in `localStorage` key `cs-mode` (try/catch). Family colours (`FC`) are the Orion palette. Wheel tints come from `mw()` which mixes toward the surface colour (white in light, dark surface in dark). The map canvas reads CSS variables in `mapInit`, so it re-themes on render.
+
+## Gotchas
+- No dark theme was originally requested, then light + dark was requested later. Default is light.
+- Scroll-reveal sections stay invisible until scrolled, so full-page screenshots miss them: scroll to the bottom first.
+- The sticky `.ds` header covers elements; in Playwright use `page.evaluate(el.click())` for covered elements, real mouse clicks for handlers that need them.
+- The global `nav` CSS affects any `<nav>` element, so do not use `<nav>` for breadcrumbs.
+- `.gd` guide strip ("What you're seeing / How to use it / What to do next") is moved to the end of each page by `post()`.
+- My fragrances wheel/map (`port`, `pos`) are built from ingredients, not sales. Only bubble sizes follow sales. Weighting by units is an open option.
+
+## Known issues / backlog
+1. Positioning map labels overlap (Marine Zest / Citrus Bloom).
+2. Phone width: page ~2 px wider than the screen.
+3. Dark mode only visually checked on: Maison (all 5 tabs), Sage (wheel). Not checked: manufacturer views, zoomed wheel levels, New ideas in dark.
+4. Wheel animation is a close, not frame-exact, copy of Everfumed (inspected from DOM snapshots).
+5. No photos or "read the guide" content from Everfumed; demand data is a sample benchmark, not real market data.
+6. Production work: split into modules/components (the user's main stack is Angular 17 + ASP.NET Core + SQL Server), replace sample data with an API, real file parsing/validation, real auth and tenant isolation, and server-side anonymisation for manufacturer insights.
+
+## How to work on it
+- Edit `olfactory-portal.html` directly. Quick syntax check: extract the last `<script>` and run `node --check`.
+- Test with Playwright (headless Chromium): load the file, click `nav button` by index, `set_input_files('#up', csv)`, screenshot.
+- Keep answers short; deliver complete files.
