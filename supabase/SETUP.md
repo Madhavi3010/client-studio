@@ -1,8 +1,8 @@
 # Supabase setup (free plan)
 
-1. **Tables and security:** SQL Editor → New query → paste `schema.sql` → Run. (Projects set up before 2026-12-01: also run `002-share-setting.sql`, `003-grants.sql` and `004-ideas.sql`.)
+1. **Tables and security:** SQL Editor → New query → paste `schema.sql` → Run. (Projects set up before 2026-12-01: also run `002-share-setting.sql`, `003-grants.sql`, `004-ideas.sql` and `005-admin.sql`.)
 2. **Sample data:** new query → paste `seed.sql` → Run.
-3. **Logins:** Authentication → Users → Add user → Create new user (tick *Auto confirm*). Then run the matching part of `add-user.sql` with that email.
+3. **Logins:** Authentication → Users → Add user → Create new user (tick *Auto confirm*). Your first manufacturer login needs `add-user.sql` once; after that, give access from the app's **Admin** tab.
 4. Check: Table Editor should show 7 families, 27 notes, 14 cities, 3 clients, 13 perfumes, 182 sales rows.
 
 ## Security rules (enforced by the database)

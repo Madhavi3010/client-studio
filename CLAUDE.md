@@ -21,7 +21,7 @@
 ## Roles and tabs
 Role switch in header (`S.role`): `t1/t2/t3` = three client tenants (default `t1` Aroma Retail Ltd), `m` = manufacturer.
 - **Client tabs:** Overview (map) · Olfactory graph · My fragrances · Sales by region · New ideas
-- **Manufacturer tabs:** Overview · Olfactory graph · Insights · Clients · Compose ideas
+- **Manufacturer tabs:** Overview · Olfactory graph · Insights · Clients · Compose ideas · Admin (signed-in manufacturer only; the only tab when the database has no perfumes yet)
 - Header: Live pause/resume, role select, "Upload your data". Top strip: Design option (Maison / Sage) and Mode (Light / Dark).
 
 ## Architecture (all in one `<script>`)
@@ -48,9 +48,10 @@ Role switch in header (`S.role`): `t1/t2/t3` = three client tenants (default `t1
 
 ## Cloud (Supabase, free plan)
 - Project URL `https://lvaxbkhkypvvmkisbsvi.supabase.co`, publishable key in the file (safe for browser code). **Never put the secret key or DB password in this repo.**
-- SQL in `supabase/`: `schema.sql` (tables + Row Level Security + storage bucket + `set_share`), `seed.sql` (generated from the embedded sample data), `add-user.sql`, `002-share-setting.sql`, `003-grants.sql`, `004-ideas.sql` (one-off updates for projects created before those existed), `SETUP.md`.
+- SQL in `supabase/`: `schema.sql` (tables + Row Level Security + storage bucket + `set_share`), `seed.sql` (generated from the embedded sample data), `add-user.sql`, `002-share-setting.sql`, `003-grants.sql`, `004-ideas.sql`, `005-admin.sql` (one-off updates for projects created before those existed), `SETUP.md`.
 - Security: client logins see only their `client_id` rows; manufacturer sees all (`is_manufacturer()`, `my_client()` helpers). A trigger blocks sales attached to another client's perfume.
 - App: `authUI()` login overlay (or "View the demo"), `start()` reads `profiles`, `loadCloud()` pages through clients/perfumes/perfume_notes/sales and rebuilds `T`; units shown = **latest month** per perfume + city. Clients with no perfumes are skipped. `ME` = signed-in profile (null in demo). The simulated live feed is off when signed in (`lev()` returns), the sample-upload button is hidden, and client logins can't switch company.
+- Admin tab (`admv`, actions via `aact`): add/rename clients (ids `t<n>` via `nextCl`), add/edit/delete perfumes (form state `ED`, ids via `nextPid`, saved atomically by RPC `admin_save_perfume`; delete cascades sales after a confirm), logins list via RPC `admin_users` with access dropdown `[data-acc]` → RPC `admin_set_access` (can't remove own manufacturer access). Logins themselves are created in the Supabase dashboard (creating users needs the secret key). `ALLC` = all clients, including ones with no perfumes (which `T` skips).
 - Ideas: table `ideas` (kind `request` client→manufacturer, `suggestion` manufacturer→client; `concept` jsonb; status new/in_progress/done/declined). `loadIdeas()` fills `inbox` (suggestions by client) and `reqs` (requests, newest first); `cloudIdea()` inserts; manufacturer changes status via `[data-idst]` select in Compose ideas; clients see "Your requests" with status under New ideas. Clients may only insert `request` rows for their own company with status `new`. Demo mode keeps these in memory.
 
 ## Theming
