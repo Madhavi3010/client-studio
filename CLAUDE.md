@@ -48,10 +48,10 @@ Role switch in header (`S.role`): `t1/t2/t3` = three client tenants (default `t1
 
 ## Cloud (Supabase, free plan)
 - Project URL `https://lvaxbkhkypvvmkisbsvi.supabase.co`, publishable key in the file (safe for browser code). **Never put the secret key or DB password in this repo.**
-- SQL in `supabase/`: `schema.sql` (tables + Row Level Security + storage bucket + `set_share`), `seed.sql` (generated from the embedded sample data), `add-user.sql`, `002-share-setting.sql` (for projects created before `set_share` existed), `SETUP.md`.
+- SQL in `supabase/`: `schema.sql` (tables + Row Level Security + storage bucket + `set_share`), `seed.sql` (generated from the embedded sample data), `add-user.sql`, `002-share-setting.sql`, `003-grants.sql`, `004-ideas.sql` (one-off updates for projects created before those existed), `SETUP.md`.
 - Security: client logins see only their `client_id` rows; manufacturer sees all (`is_manufacturer()`, `my_client()` helpers). A trigger blocks sales attached to another client's perfume.
 - App: `authUI()` login overlay (or "View the demo"), `start()` reads `profiles`, `loadCloud()` pages through clients/perfumes/perfume_notes/sales and rebuilds `T`; units shown = **latest month** per perfume + city. Clients with no perfumes are skipped. `ME` = signed-in profile (null in demo). The simulated live feed is off when signed in (`lev()` returns), the sample-upload button is hidden, and client logins can't switch company.
-- Not yet in the cloud: idea requests / inbox (`reqs`, `inbox`) are still in memory only.
+- Ideas: table `ideas` (kind `request` client→manufacturer, `suggestion` manufacturer→client; `concept` jsonb; status new/in_progress/done/declined). `loadIdeas()` fills `inbox` (suggestions by client) and `reqs` (requests, newest first); `cloudIdea()` inserts; manufacturer changes status via `[data-idst]` select in Compose ideas; clients see "Your requests" with status under New ideas. Clients may only insert `request` rows for their own company with status `new`. Demo mode keeps these in memory.
 
 ## Theming
 CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` on `<html>` (four looks). Mode stored in `localStorage` key `cs-mode` (try/catch). Family colours (`FC`) are the Orion palette. Wheel tints come from `mw()` which mixes toward the surface colour (white in light, dark surface in dark). The map canvas reads CSS variables in `mapInit`, so it re-themes on render.
