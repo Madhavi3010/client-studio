@@ -163,3 +163,10 @@ insert into storage.buckets (id, name, public) values ('uploads', 'uploads', fal
 create policy upload_files_rw on storage.objects for all to authenticated
   using (bucket_id = 'uploads' and ((storage.foldername(name))[1] = my_client() or is_manufacturer()))
   with check (bucket_id = 'uploads' and ((storage.foldername(name))[1] = my_client() or is_manufacturer()));
+
+-- ============ Client can turn "share anonymised totals" on or off ============
+create or replace function public.set_share(on_off boolean) returns void
+language sql security definer set search_path = public as $$
+  update clients set share_insights = on_off where id = my_client()
+$$;
+grant execute on function public.set_share(boolean) to authenticated;

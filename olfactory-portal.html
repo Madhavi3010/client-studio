@@ -147,15 +147,28 @@ button:active{transform:scale(.97)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rvp{opacity:1;transform:none}}
 .gbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}.bc{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}.bc button{border:0;background:none;color:var(--mu);cursor:pointer;padding:4px 0;font:inherit;min-height:0}.bc button.on,.bc b{color:var(--tx);font-weight:600}#gsug{position:absolute;right:0;top:calc(100% + 6px);width:290px;max-width:80vw;background:var(--s);border:1px solid var(--bd);border-radius:14px;box-shadow:0 12px 32px rgba(26,31,54,.18);padding:6px;z-index:50}#gsug[hidden]{display:none}#gsug button{display:flex;justify-content:space-between;gap:10px;width:100%;border:0;background:none;text-align:left;padding:8px 10px;border-radius:9px;font:inherit;font-size:14px;color:var(--tx);cursor:pointer;min-height:0}#gsug button:hover,#gsug button.on{background:var(--acbg)}#gsug span{font-size:12px;color:var(--mu)}#gsug p{margin:0;padding:8px 10px;font-size:13px;color:var(--mu)}.gsw{position:relative}
 #gsearch{border:1px solid var(--bd);border-radius:999px;padding:8px 16px;background:var(--s);color:var(--tx);font:inherit;width:240px;max-width:100%}.fcard{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:16px 18px;margin-bottom:14px}.gsvg .arcp,.gsvg .nn,.gsvg .sn{transition:filter .2s}.gsvg .arcp:hover,.gsvg .nn:hover,.gsvg .sn:hover{filter:brightness(1.05) saturate(1.08)}.gsvg .nn.sel>path:first-child{stroke:var(--tx);stroke-width:3px}
+#auth{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(6px)}
+#auth[hidden]{display:none}
+#auth form{width:100%;max-width:380px;background:var(--s);color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+#auth h2{margin:0 0 6px}
+#auth label{display:block;margin:14px 0 0;font-size:14px;color:var(--mu)}
+#auth input{display:block;width:100%;box-sizing:border-box;margin-top:6px;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}
+#auth .pb{width:100%;margin-top:18px}
+#auth .lk{display:block;width:100%;background:none;border:0;color:var(--ac);text-decoration:underline;cursor:pointer;padding:12px 0 0;font:inherit;font-size:14px}
+#auth .er{color:var(--bad);font-size:14px;min-height:20px;margin:10px 0 0}
+#who{display:flex;align-items:center;gap:8px}#who .em{font-size:13px;color:var(--mu);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){#who .em{display:none}}
 </style>
 </head>
 <body>
 <div class="ds" id="ds"></div>
 <div class="w">
-<header class="top"><div class="brand"><b>Client Studio</b><span>Your global fragrance partner</span></div><nav id="tabs" role="tablist" aria-label="Sections"></nav><div class="acts"><button class="chip" id="lvb" data-a="live" aria-label="Pause or resume live updates" style="cursor:pointer;padding:8px 14px"></button><select id="rl" data-s="role" aria-label="Viewing as"></select><button class="pb" id="cta" data-a="tab" data-k="works">Upload your data</button></div></header>
+<header class="top"><div class="brand"><b>Client Studio</b><span>Your global fragrance partner</span></div><nav id="tabs" role="tablist" aria-label="Sections"></nav><div class="acts"><button class="chip" id="lvb" data-a="live" aria-label="Pause or resume live updates" style="cursor:pointer;padding:8px 14px"></button><select id="rl" data-s="role" aria-label="Viewing as"></select><button class="pb" id="cta" data-a="tab" data-k="works">Upload your data</button><span id="who"></span></div></header>
 <main id="v"></main>
-<footer class="mu">Sample data for demonstration. Nothing here is saved or sent anywhere.</footer>
+<footer class="mu" id="ft">Sample data for demonstration. Nothing here is saved or sent anywhere.</footer>
 </div>
+<div id="auth"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
 const R=['Mumbai','Delhi','Dubai','Riyadh','London','Paris','New York','Los Angeles','São Paulo','Lagos','Johannesburg','Singapore','Tokyo','Sydney'],F=['Citrus','Fresh','Floral','Gourmand','Woody','Amber','Musk'],COL=['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
 const NL='Bergamot|0|t|.2|.3;Lemon|0|t|.1|.3;Grapefruit|0|t|.2|.3;Mandarin|0|t|.3|.3;Marine accord|1|t|0|.3;Mint|1|t|0|.3;Green tea|1|h|.1|.3;Jasmine|2|h|.4|.6;Rose|2|h|.5|.6;Tuberose|2|h|.6|.8;Orange blossom|2|h|.4|.5;Iris|2|h|.3|.5;Vanilla|3|b|.9|.8;Tonka bean|3|b|.8|.7;Coffee|3|h|.8|.7;Caramel|3|b|.9|.8;Sandalwood|4|b|.6|.6;Cedar|4|b|.4|.5;Vetiver|4|b|.4|.6;Patchouli|4|b|.6|.8;Oud|4|b|.8|1;Amber|5|b|.9|.9;Labdanum|5|b|.8|.8;Saffron|5|h|.8|.8;Cardamom|5|t|.6|.5;White musk|6|b|.5|.4;Ambroxan|6|b|.5|.6';
@@ -216,12 +229,12 @@ o=`<h2>Sales by region</h2>${GD('A table of how many units you sold in each city
 <div class="ostats" style="margin:12px 0"><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Total units</p><b style="font:600 24px var(--serif)">${fmt(tot)}</b></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best city</p><b style="font:600 24px var(--serif)">${tc[0][0]}</b><span class="mu" style="font-size:12px"> ${fmt(tc[0][1])} units · ${pc(tc[0][1]/tot)}</span></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best family</p><b style="font:600 24px var(--serif)">${fam[0][0]}</b><span class="mu" style="font-size:12px"> ${pc(fam[0][1]/tot)} of sales</span></div></div>
 <h3>Where each family sells</h3>${heat(m)}
 <h3>Best sellers in your top cities</h3><ul class="c cols">${bs.map(x=>`<li><b>${x.r}</b>: ${esc(x.b.n)}, ${fmt(x.u)} units. Notes doing the work: ${esc(x.n)}.</li>`).join('')}</ul>
-<section class="ins" style="margin:18px 0"><h3 style="margin-top:0">Update your numbers</h3><p class="mu">Have newer sales? Upload a CSV with three columns: <b>perfume, city, units</b>. We match the columns, show you a preview, and nothing is saved until you confirm. No file handy? Try the sample.</p><div class="ctl"><input type="file" id="up" accept=".csv,.xlsx,.pdf" aria-label="Choose a file"><button data-a="sample">Load sample upload</button></div><div id="upc">${upHTML()}</div><label class="mu"><input type="checkbox" data-s="share"${t.share?' checked':''}> Share anonymised totals with my manufacturer’s insights</label></section>`}
+<section class="ins" style="margin:18px 0"><h3 style="margin-top:0">Update your numbers</h3><p class="mu">Have newer sales? Upload a CSV or Excel file with the columns <b>perfume, city, month, units</b> (month like 2026-11; if there is no month column, this month is used). We match the columns, show you a preview, and nothing is saved until you confirm. <a href="data/sales-upload-template.csv" download>Download the template</a>.</p><div class="ctl"><input type="file" id="up" accept=".csv,.xlsx,.xls" aria-label="Choose a file">${ME?'':'<button data-a="sample">Load sample upload</button>'}</div><div id="upc">${upHTML()}</div><label class="mu"><input type="checkbox" data-s="share"${t.share?' checked':''}> Share anonymised totals with my manufacturer’s insights</label></section>`}
 if(S.tab==='idea'){const c=ideas(t,j,S.sty);S.last=c;
 const pt=port(t),gp=F.map((f,i)=>[i,MKT[j][i]-pt[i]]).sort((x,y)=>y[1]-x[1]).slice(0,3);
 o=`<h2>Inspiration for your next perfume</h2>${GD('A ready-made perfume idea for the city you choose, built from the scent families that city wants more of than your range offers today.','Pick a city, then pick how strong you want it. The idea and ingredients update instantly.','Like it? Press “Ask our team to develop this” and your manufacturer receives it as a request.')}<div class="ctl"><label>City<select data-s="j">${opt(R,j)}</select></label></div><div class="stg3" role="group" aria-label="Strength">${[['Light','Fresh, airy, subtle'],['Balanced','Everyday wear'],['Heavy','Rich, bold, long-lasting']].map(([x,d])=>`<button data-a="sty" data-k="${x}" aria-pressed="${x===S.sty}">${x}<span>${d}</span></button>`).join('')}</div>
 <div class="g2"><div>${concept(c)}<button class="pb" data-a="req">Ask our team to develop this</button><div>${S.msg}</div></div><div><h3 style="margin-top:0">Why this idea?</h3><p class="cap" style="margin-bottom:8px">Biggest gaps in ${R[j]}. The bar is how much of your range is that family; the number is what the city wants.</p>${gp.map(([i,d])=>`<div class="gapb"><span>${F[i]}</span><div class="bt"><i style="width:${Math.min(100,Math.round(pt[i]/.35*100))}%;background:${FC[i]}"></i></div><span class="mu">wants ${pc(MKT[j][i])}</span></div>`).join('')}<p class="cap">The ingredients are chosen from these families, matched to your strength choice.</p></div></div>
-<h3>From your manufacturer</h3>${inbox[S.role].length?inbox[S.role].map(concept).join(''):'<p class="mu">Nothing yet. When your manufacturer suggests a perfume, it appears here.</p>'}`}
+<h3>From your manufacturer</h3>${(inbox[S.role]||[]).length?inbox[S.role].map(concept).join(''):'<p class="mu">Nothing yet. When your manufacturer suggests a perfume, it appears here.</p>'}`}
 return o}
 function mv(){const all=Object.entries(T),sh=all.filter(([k,t])=>t.share).map(([k,t])=>t);let o='';
 if(S.tab==='ins'){o=`<h2>Insights across clients</h2>${GD('What your clients sell, combined and anonymised, so no single client can be identified.','Raise the minimum-clients setting to be stricter about privacy. Cells with the outline are the best city for a family.','Use the “Notes that perform” table to decide which ingredients to push.')}<div class="ctl"><label>Minimum clients before showing group data<select data-s="min">${[2,3,5].map(x=>`<option${x==S.min?' selected':''}>${x}</option>`).join('')}</select></label></div><p class="mu">${sh.length} of ${all.length} clients share anonymised data. Use 5 or more in production.</p>`;
@@ -410,9 +423,9 @@ return`<div class="gl2"><div class="gcol"><div class="gbar"><div class="bc" role
 <div class="gi" id="gi" aria-live="polite">Hover over a perfume, a note or a family to see how they connect. Click to keep it selected.</div>
 <div class="how"><span><i style="width:18px;height:18px"></i>Inner circles = perfumes (bigger = more units sold)</span><span>Coloured ring = fragrance families</span><span>Outer ring = notes (darker = sold more)</span><span>Pale notes = not used yet</span><span>Click a family wedge to zoom in</span></div>
 <div class="zb"><section class="ins"><h3 style="margin-top:0">Where the portfolio is heavy or light</h3><ul class="c"><li><b>Heaviest family.</b> ${F[hi]}, ${pc(fs[hi]/fsum)} of the weight${gr>=0?' in '+R[gr]:''}.</li><li><b>Light or missing.</b> ${lo.length?lo.join(', '):'None, every family is covered.'}</li><li><b>Notes in use.</b> ${nu} of ${Object.keys(N).length}.</li></ul></section><section class="cta"><p class="eyebrow">Fill the gaps</p><h3 style="margin-top:0">${m?'Suggest a fragrance to a client':'Find notes your portfolio is missing'}</h3><p class="mu">${m?'Build a concept from the notes in demand and send it to the client.':'Our ideas tool suggests top, heart and base notes where demand is high and your portfolio is thin.'}</p><button class="pb" data-a="tab" data-k="${m?'comp':'idea'}">${m?'Compose an idea':'Explore new ideas'}</button></section></div></div></div>`}
-let LIVE=true,FEED=[],RIP=[],U=null;
-const STP=['Safety check','Reading file','Mapping columns','Checking data','Ready to review'],SYN={perfume:['perfume','product','item','sku','name','description','fragrance'],region:['region','city','market','ship','location','territory'],units:['units','qty','quantity','pcs','volume']};
-function lev(){const pool=Object.entries(T).flatMap(([k,t])=>t.p.map(p=>({k,t,p}))),c=pool[Math.floor(Math.random()*pool.length)],p=c.p;let x=Math.random()*sum(p.u),j=0;while(j<p.u.length-1&&(x-=p.u[j])>0)j++;
+let LIVE=true,FEED=[],RIP=[],U=null,SB=null,ME=null;
+const STP=['Safety check','Reading file','Mapping columns','Checking data','Ready to review'],SYN={perfume:['perfume','product','item','sku','name','description','fragrance'],region:['region','city','market','ship','location','territory'],units:['units','qty','quantity','pcs','volume'],month:['month','date','period']};
+function lev(){if(ME)return;const pool=Object.entries(T).flatMap(([k,t])=>t.p.map(p=>({k,t,p}))),c=pool[Math.floor(Math.random()*pool.length)],p=c.p;let x=Math.random()*sum(p.u),j=0;while(j<p.u.length-1&&(x-=p.u[j])>0)j++;
 const u=5+Math.floor(Math.random()*36);p.u[j]+=u;FEED.unshift({time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),k:c.k,c:c.t.name,p:p.n,j,u});FEED=FEED.slice(0,30);RIP.push({j,k:c.k,t0:performance.now()})}
 function livePatch(){const ae=document.activeElement,typing=ae&&ae.closest&&ae.closest('#v')&&/INPUT|SELECT|TEXTAREA/.test(ae.tagName);
 if(S.tab==='map'){const d=document.createElement('div');d.innerHTML=mapv();['.kpi','.side','.ins','.cta','#lf'].forEach(q=>{const a=document.querySelector(q),b=d.querySelector(q);if(a&&b&&a.innerHTML!==b.innerHTML)a.innerHTML=b.innerHTML})}
@@ -421,35 +434,47 @@ for(let i=0;i<18;i++)lev();RIP=[];
 setInterval(()=>{if(LIVE&&!document.hidden){lev();livePatch()}},2800);
 function csv(tx){const rows=[];let r=[],c='',q=0;for(let i=0;i<tx.length;i++){const ch=tx[i];if(q){if(ch==='"'){if(tx[i+1]==='"'){c+='"';i++}else q=0}else c+=ch}else if(ch==='"')q=1;else if(ch===','){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&tx[i+1]==='\n')i++;r.push(c);c='';if(r.some(z=>z.trim()))rows.push(r);r=[]}else c+=ch}r.push(c);if(r.some(z=>z.trim()))rows.push(r);return rows}
 const guess=h=>{const m={};Object.keys(SYN).forEach(f=>{const i=h.findIndex(x=>SYN[f].some(s=>x.toLowerCase().includes(s)));m[f]=i<0?'':String(i)});return m};
-function startUp(f){if(!f)return;const ext=f.name.split('.').pop().toLowerCase();U={name:f.name,size:f.size,step:0,map:{},head:[],data:[]};
+function startUp(f){if(!f)return;const ext=f.name.split('.').pop().toLowerCase();U={name:f.name,size:f.size,step:0,map:{},head:[],data:[],file:f};
 if(f.size>5242880){U.err='The file is over 5 MB.';return upui()}
-if(!['csv','xlsx','pdf'].includes(ext)){U.err='This file type is not accepted. Send a CSV, Excel or PDF file.';return upui()}
-if(ext!=='csv'){U.notice='In the live product, Excel and PDF files are read by our document service and matched the same way. This demo reads CSV files only.';U.step=3;return upui()}
-upui();f.text().then(tx=>{const a=csv(tx);U.head=a[0]||[];U.data=a.slice(1,5001);U.map=guess(U.head);[1,2,3,4].forEach((st,i)=>setTimeout(()=>{if(U&&U.name===f.name){U.step=st;if(st>=2)uprun();upui()}},450*(i+1)))})}
+if(!['csv','xlsx','xls'].includes(ext)){U.err='This file type is not accepted. Send a CSV or Excel file.';return upui()}
+upui();const go=a=>{if(!U||U.name!==f.name)return;U.head=(a[0]||[]).map(x=>String(x).trim());U.data=a.slice(1,5001);U.map=guess(U.head);[1,2,3,4].forEach((st,i)=>setTimeout(()=>{if(U&&U.name===f.name){U.step=st;if(st>=2)uprun();upui()}},450*(i+1)))};
+(ext==='csv'?f.text().then(csv):readXL(f)).then(go).catch(e=>{if(U&&U.name===f.name){U.err='Could not read this file: '+(e.message||e);upui()}})}
+const XLS='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const need=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('the Excel reader could not be loaded'));document.head.appendChild(s)});
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+async function readXL(f){if(!window.XLSX)await need(XLS);const wb=XLSX.read(await f.arrayBuffer(),{cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];
+return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}).filter(r=>r.some(c=>String(c).trim())).map(r=>r.map(c=>c instanceof Date?ymd(c):String(c)))}
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],mk=(y,m)=>m>=1&&m<=12&&y>=2000&&y<=2100?y+'-'+String(m).padStart(2,'0')+'-01':null,thisMonth=()=>ymd(new Date()).slice(0,8)+'01';
+function pmonth(v){v=String(v||'').trim();let m;if(!v)return null;
+if(m=v.match(/^(\d{4})[-\/.](\d{1,2})(?:[-\/.]\d{1,2})?(?:[ T].*)?$/))return mk(+m[1],+m[2]);
+if(m=v.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/))return mk(+m[3],+m[2]);
+if(m=v.match(/^(\d{1,2})[-\/.](\d{4})$/))return mk(+m[2],+m[1]);
+if(m=v.match(/^(?:\d{1,2}[ \-])?([a-z]{3})[a-z]*\.?[ \-\/,']*(\d{4}|\d{2})$/i)){const i=MON.indexOf(m[1].toLowerCase());if(i>=0)return mk(m[2].length===2?2000+ +m[2]:+m[2],i+1)}
+return null}
 function uprun(){if(!U||!U.data)return;const m=U.map,t=T[S.role],ok=[],bad=[],ix=f=>m[f]===''||m[f]===undefined?-1:+m[f];
-U.data.forEach((r,i)=>{const pn=(r[ix('perfume')]||'').trim(),rn=(r[ix('region')]||'').trim(),us=String(r[ix('units')]||'').replace(/[, ]/g,''),u=+us,pl=pn.toLowerCase(),
+const mc=ix('month'),dm=thisMonth();U.data.forEach((r,i)=>{const mo=mc<0?dm:pmonth(r[mc]),pn=(r[ix('perfume')]||'').trim(),rn=(r[ix('region')]||'').trim(),us=String(r[ix('units')]||'').replace(/[, ]/g,''),u=+us,pl=pn.toLowerCase(),
 p=t.p.find(x=>x.id.toLowerCase()===pl||x.n.toLowerCase()===pl||(pl&&pl.includes(x.n.toLowerCase()))),j=R.findIndex(x=>x.toLowerCase()===rn.toLowerCase());
-if(!p)bad.push([i+2,'Unknown perfume “'+pn+'”']);else if(j<0)bad.push([i+2,'Unknown city “'+rn+'”']);else if(us===''||!isFinite(u)||u<0)bad.push([i+2,'Units is not a number']);else ok.push({p,j,u:Math.round(u)})});U.ok=ok;U.bad=bad}
-function upsave(){if(!U||!U.ok)return;const g={};U.ok.forEach(o=>{const k=o.p.id+'|'+o.j;g[k]=g[k]||{p:o.p,j:o.j,u:0};g[k].u+=o.u});Object.values(g).forEach(o=>o.p.u[o.j]=o.u);
+if(!p)bad.push([i+2,'Unknown perfume “'+pn+'”']);else if(j<0)bad.push([i+2,'Unknown city “'+rn+'”']);else if(!mo)bad.push([i+2,'Month “'+String(r[mc]||'')+'” not recognised. Use a format like 2026-11']);else if(us===''||!isFinite(u)||u<0)bad.push([i+2,'Units is not a number']);else ok.push({p,j,u:Math.round(u),mo})});U.ok=ok;U.bad=bad}
+function upsave(){if(!U||!U.ok||U.saving)return;if(ME)return cloudSave();const g={};U.ok.forEach(o=>{const k=o.p.id+'|'+o.j;g[k]=g[k]||{p:o.p,j:o.j,u:0};g[k].u+=o.u});Object.values(g).forEach(o=>o.p.u[o.j]=o.u);
 S.msg=`<p class="msg"><span class="chip ok">Saved</span> ${Object.keys(g).length} perfume and city figures were updated from ${esc(U.name)}.</p>`;U=null}
 function upHTML(){if(!U)return S.msg||'';
 let b=`<div class="up"><b>${esc(U.name)}</b> <span class="mu">${Math.max(1,Math.round(U.size/1024))} KB</span><ul class="stp">${STP.map((x,i)=>{const dn=U.step>i||(i===STP.length-1&&U.step>=i);return`<li class="${dn?'dn':U.step===i?'cur':''}">${dn?'✓':U.step===i?'…':'○'} ${x}</li>`}).join('')}</ul>`;
 if(U.err)b+=`<div class="bar" style="background:var(--badbg);color:var(--bad)">${esc(U.err)}</div>`;
 if(U.notice)b+=`<div class="bar">${esc(U.notice)}</div>`;
 if(U.step>=4&&U.ok){const sel=f=>`<select data-um="${f}"><option value="">Not found</option>${U.head.map((h,i)=>`<option value="${i}"${String(U.map[f])===String(i)?' selected':''}>${esc(h)}</option>`).join('')}</select>`;
-b+=`<h3>Check the column match</h3><div class="ctl"><label>Perfume ${sel('perfume')}</label><label>City ${sel('region')}</label><label>Units ${sel('units')}</label></div><p><span class="chip ok">${U.ok.length} rows ready</span> ${U.bad.length?`<span class="chip wn">${U.bad.length} need attention</span>`:''}</p>`;
+b+=`<h3>Check the column match</h3><div class="ctl"><label>Perfume ${sel('perfume')}</label><label>City ${sel('region')}</label><label>Units ${sel('units')}</label><label>Month ${sel('month')}</label></div><p><span class="chip ok">${U.ok.length} rows ready</span> ${U.bad.length?`<span class="chip wn">${U.bad.length} need attention</span>`:''}</p>`;
 if(U.bad.length)b+=`<ul class="c">${U.bad.slice(0,4).map(x=>`<li>Row ${x[0]}: ${esc(x[1])}</li>`).join('')}${U.bad.length>4?`<li class="mu">and ${U.bad.length-4} more</li>`:''}</ul>`;
-b+=`<div class="tw"><table><tr><th>Perfume</th><th>City</th><th>Units</th></tr>${U.ok.slice(0,5).map(o=>`<tr><td>${esc(o.p.n)}</td><td>${R[o.j]}</td><td>${fmt(o.u)}</td></tr>`).join('')}</table></div><p class="mu">Saving replaces the numbers for each perfume and city found in this file.</p><button class="pb" data-a="upok"${U.ok.length?'':' disabled'}>Confirm and save</button> <button data-a="upno">Cancel</button>`}
+b+=`<div class="tw"><table><tr><th>Perfume</th><th>City</th><th>Month</th><th>Units</th></tr>${U.ok.slice(0,5).map(o=>`<tr><td>${esc(o.p.n)}</td><td>${R[o.j]}</td><td>${o.mo.slice(0,7)}</td><td>${fmt(o.u)}</td></tr>`).join('')}</table></div><p class="mu">Saving replaces the numbers for each perfume, city and month found in this file${ME?'. It is saved to your cloud account':''}.</p><button class="pb" data-a="upok"${U.ok.length&&!U.saving?'':' disabled'}>${U.saving?'Saving…':'Confirm and save'}</button> <button data-a="upno">Cancel</button>`}
 return b+'</div>'}
 function upui(){const e=$('upc');if(e)e.innerHTML=upHTML()}
 try{if(localStorage.getItem('cs-mode')==='dark')S.mode='dark'}catch(e){}
-function render(){applyStyle();document.documentElement.dataset.ui=S.ui;document.documentElement.dataset.theme=S.mode;$('ds').innerHTML='<span>Design option</span>'+[['maison','1 · Maison'],['sage','2 · Sage']].map(([k,l])=>`<button class="chip" data-a="ui" data-k="${k}" aria-pressed="${S.ui===k}">${l}</button>`).join('')+'<span style="margin-left:18px">Mode</span>'+[['light','☀ Light'],['dark','☾ Dark']].map(([k,l])=>`<button class="chip" data-a="mode" data-k="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('');$('lvb').innerHTML=`<span class="pulse${LIVE?'':' off'}"></span>${LIVE?'Live':'Paused'}`;const m=S.role==='m',tb=m?[['map','Overview'],['graph','Olfactory graph'],['ins','Insights'],['cl','Clients'],['comp','Compose ideas']]:[['map','Overview'],['graph','Olfactory graph'],['port','My fragrances'],['works','Sales by region'],['idea','New ideas']];
+function render(){applyStyle();document.documentElement.dataset.ui=S.ui;document.documentElement.dataset.theme=S.mode;$('ds').innerHTML='<span>Design option</span>'+[['maison','1 · Maison'],['sage','2 · Sage']].map(([k,l])=>`<button class="chip" data-a="ui" data-k="${k}" aria-pressed="${S.ui===k}">${l}</button>`).join('')+'<span style="margin-left:18px">Mode</span>'+[['light','☀ Light'],['dark','☾ Dark']].map(([k,l])=>`<button class="chip" data-a="mode" data-k="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('');$('who').innerHTML=ME?`<span class="em" title="${esc(ME.email)}">${esc(ME.email)}</span><button class="chip" data-a="signout" style="cursor:pointer">Sign out</button>`:`<button class="chip" data-a="signin" style="cursor:pointer">Sign in</button>`;$('lvb').style.display=ME?'none':'';$('ft').textContent=ME?'Your data is stored in your private cloud database. Only your company and your manufacturer can see it.':'Demo with sample data. Nothing here is saved. Sign in to use your own data.';$('lvb').innerHTML=`<span class="pulse${LIVE?'':' off'}"></span>${LIVE?'Live':'Paused'}`;const m=S.role==='m',tb=m?[['map','Overview'],['graph','Olfactory graph'],['ins','Insights'],['cl','Clients'],['comp','Compose ideas']]:[['map','Overview'],['graph','Olfactory graph'],['port','My fragrances'],['works','Sales by region'],['idea','New ideas']];
 $('tabs').innerHTML=tb.map(([k,l])=>`<button role="tab" aria-selected="${k===S.tab}" data-a="tab" data-k="${k}">${l}</button>`).join('');$('cta').textContent=m?'Compose an idea':'Upload your data';$('cta').dataset.k=m?'comp':'works';$('v').innerHTML=S.tab==='map'?mapv():S.tab==='graph'?graphv():m?mv():cv();if(S.tab==='map')mapInit();if(S.tab==='graph')gset(null);post()}
-document.addEventListener('change',e=>{const el=e.target;
+document.addEventListener('change',async e=>{const el=e.target;
 if(el.id==='up'){startUp(el.files[0]);return}
 if(el.dataset.um){U.map[el.dataset.um]=el.value;uprun();upui();return}
 const k=el.dataset.s;if(!k)return;
-if(k==='share'){T[S.role].share=el.checked;render();return}
+if(k==='share'){const v=el.checked,ck=S.role;T[ck].share=v;render();if(ME){const r=ME.role==='manufacturer'?await SB.from('clients').update({share_insights:v}).eq('id',ck):await SB.rpc('set_share',{on_off:v});if(r.error){T[ck].share=!v;S.msg=`<p class="msg"><span class="chip wn">Not saved</span> Could not save this setting: ${esc(r.error.message)}</p>`;render()}}return}
 S[k]=el.value!==''&&!isNaN(el.value)?+el.value:el.value;S.msg='';if(k==='role')S.tab='map';render()});
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-a]'),a=t&&t.dataset.a;if(!a)return;
 if(a==='sty'){S.sty=t.dataset.k;S.msg=''}
@@ -458,6 +483,9 @@ if(a==='tab'){S.tab=t.dataset.k;S.msg='';}
 if(a==='zoomc'){V.cx=GP[S.j][0];V.cy=GP[S.j][1];V.k=6}
 if(a==='upok')upsave();
 if(a==='upno')U=null;
+if(a==='demo'){$('auth').hidden=true;return}
+if(a==='signin'){authUI();return}
+if(a==='signout'){t.disabled=true;SB.auth.signOut().finally(()=>location.reload());return}
 if(a==='live')LIVE=!LIVE;
 if(a==='ui'){S.ui=t.dataset.k}
 if(a==='mode'){S.mode=t.dataset.k;try{localStorage.setItem('cs-mode',S.mode)}catch(e){}}
@@ -469,10 +497,46 @@ if(a==='gsel')S.gn=S.gn===t.dataset.k?'':t.dataset.k;
 if(a==='gback'){if(S.gs>=0)S.gs=-1;else S.gz=-1;S.gn=''}
 if(a==='sample'){T[S.role].p.forEach(p=>p.u=p.u.map((v,i)=>Math.round(v*(0.6+((i*3+p.id.charCodeAt(2))%9)/10))));S.msg='<p class="msg"><span class="chip ok">Sample applied</span> The charts now use the new numbers.</p>'}
 if(a==='req'){reqs.push({from:T[S.role].name,c:S.last});S.msg='<p class="msg"><span class="chip ok">Sent</span> Our team can see this request.</p>'}
-if(a==='send'){inbox[S.cc].push(S.last);S.msg='<p class="msg"><span class="chip ok">Sent</span> The client sees it under Inspiration.</p>'}
+if(a==='send'){(inbox[S.cc]=inbox[S.cc]||[]).push(S.last);S.msg='<p class="msg"><span class="chip ok">Sent</span> The client sees it under Inspiration.</p>'}
 render()});
-$('rl').innerHTML=Object.keys(T).map(k=>`<option value="${k}">Client: ${T[k].name}</option>`).join('')+'<option value="m">Manufacturer (our team)</option>';
-render();
+// ---------- Cloud (Supabase) ----------
+const SB_URL='https://lvaxbkhkypvvmkisbsvi.supabase.co',SB_KEY='sb_publishable_ntMtlsI-CEtLVRIIaRvT8Q_2pwaF7L0'; // publishable key: safe in browser code
+try{SB=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
+function fillRoles(){const cl=ME&&ME.role==='client',ks=Object.keys(T).filter(k=>!cl||k===ME.client_id);$('rl').innerHTML=ks.map(k=>`<option value="${k}">Client: ${esc(T[k].name)}</option>`).join('')+(cl?'':'<option value="m">Manufacturer (our team)</option>');$('rl').value=S.role;$('rl').style.display=cl?'none':''}
+async function every(q){let o=[];for(let i=0;;i+=1000){const r=await q().range(i,i+999);if(r.error)throw r.error;o=o.concat(r.data);if(r.data.length<1000)return o}}
+async function loadCloud(){const[cl,pf,pn,sl]=await Promise.all([every(()=>SB.from('clients').select('id,name,share_insights').order('id')),every(()=>SB.from('perfumes').select('id,client_id,name').order('id')),every(()=>SB.from('perfume_notes').select('perfume_id,note,layer,position').order('perfume_id').order('position')),every(()=>SB.from('sales').select('perfume_id,city_id,month,units').order('id'))]);
+const nt={},lm={},nT={};pn.forEach(r=>{if(!N[r.note])return;const o=nt[r.perfume_id]=nt[r.perfume_id]||{t:[],h:[],b:[]};o[r.layer].push(r.note)});
+sl.forEach(r=>{const k=r.perfume_id+'|'+r.city_id;if(!lm[k]||r.month>lm[k].month)lm[k]=r}); // latest month per perfume + city
+cl.forEach(c=>nT[c.id]={name:c.name,share:c.share_insights,p:[]});
+pf.forEach(r=>{const t=nT[r.client_id];if(!t)return;const n=nt[r.id]||{t:[],h:[],b:[]},p={id:r.id,n:r.name,t:n.t,h:n.h,b:n.b,sc:0,u:R.map((x,j)=>lm[r.id+'|'+j]?lm[r.id+'|'+j].units:0)};t.p.push(p)});
+Object.keys(nT).forEach(k=>{if(!nT[k].p.length)delete nT[k]});
+if(ME.role==='client'&&!nT[ME.client_id])throw new Error('No perfumes are set up for your company yet. Ask your manufacturer to add them.');
+if(!Object.keys(nT).length)throw new Error('There are no clients with perfumes in the database yet.');
+Object.keys(T).forEach(k=>delete T[k]);Object.assign(T,nT);if(!T[S.cc])S.cc=Object.keys(T)[0]}
+async function cloudSave(){const u=U,ck=S.role;u.saving=true;upui();
+try{const g={};u.ok.forEach(o=>{const k=o.p.id+'|'+o.j+'|'+o.mo;g[k]=g[k]||{client_id:ck,perfume_id:o.p.id,city_id:o.j,month:o.mo,units:0};g[k].units+=o.u});const rows=Object.values(g);
+const up=await SB.from('uploads').insert({client_id:ck,file_name:u.name,row_count:rows.length,skipped:u.bad.length}).select('id').single();if(up.error)throw up.error;
+rows.forEach(r=>r.upload_id=up.data.id);
+for(let i=0;i<rows.length;i+=500){const r=await SB.from('sales').upsert(rows.slice(i,i+500),{onConflict:'perfume_id,city_id,month'});if(r.error)throw r.error}
+const st=await SB.storage.from('uploads').upload(ck+'/'+Date.now()+'-'+u.name.replace(/[^\w.\-]+/g,'_'),u.file);
+await loadCloud();U=null;
+S.msg=`<p class="msg"><span class="chip ok">Saved to the cloud</span> ${rows.length} perfume, city and month figures from ${esc(u.name)} were saved.${st.error?' The original file copy was not stored ('+esc(st.error.message)+').':''}</p>`}
+catch(e){u.saving=false;u.err='Could not save: '+(e.message||e)}render()}
+function authUI(err){const a=$('auth');a.hidden=false;a.innerHTML=`<form id="lgn" novalidate><p class="eyebrow">Client Studio</p><h2>Sign in</h2><p class="mu" style="margin:0">Use the login your manufacturer gave you.</p><label>Email<input type="email" id="ae" autocomplete="username" required></label><label>Password<input type="password" id="ap" autocomplete="current-password" required></label><p class="er" id="aer" role="alert">${esc(err||'')}</p><button class="pb" type="submit" id="asb">Sign in</button><button type="button" class="lk" data-a="demo">View the demo with sample data</button></form>`;$('ae').focus()}
+async function start(user){try{const pr=await SB.from('profiles').select('role,client_id,full_name').eq('user_id',user.id).maybeSingle();if(pr.error)throw pr.error;
+if(!pr.data)throw new Error('This login has no access yet. Ask the manufacturer to link it to your company.');
+ME={...pr.data,email:user.email};await loadCloud();
+LIVE=false;FEED=[];RIP=[];U=null;S.role=ME.role==='client'?ME.client_id:'m';S.tab='map';S.pid='';S.msg='';fillRoles();$('auth').hidden=true;render()}
+catch(e){ME=null;try{await SB.auth.signOut()}catch(x){}authUI(e.message||String(e))}}
+document.addEventListener('submit',async e=>{if(e.target.id!=='lgn')return;e.preventDefault();const b=$('asb'),er=$('aer');
+if(!SB){er.textContent='The sign-in service could not be reached. Check your internet connection.';return}
+b.disabled=true;b.textContent='Signing in…';er.textContent='';
+const r=await SB.auth.signInWithPassword({email:$('ae').value.trim(),password:$('ap').value});
+if(r.error){b.disabled=false;b.textContent='Sign in';er.textContent=/invalid login/i.test(r.error.message)?'Wrong email or password.':r.error.message;return}
+b.textContent='Loading your data…';await start(r.data.user)});
+fillRoles();render();
+(async()=>{if(!SB)return authUI('The sign-in service could not be reached. You can still view the demo.');
+try{const{data}=await SB.auth.getSession();if(data&&data.session)return start(data.session.user)}catch(e){}authUI()})();
 </script>
 </body>
 </html>

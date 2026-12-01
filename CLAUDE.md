@@ -1,7 +1,9 @@
 # Client Studio: project handoff (for Claude Code)
 
 ## What this is
-"Client Studio" is a perfume-manufacturing **client portal + manufacturer dashboard**, built as a single-file interactive prototype: `olfactory-portal.html` (~94 KB, ~478 lines, vanilla JS, no build step, no framework). All data is sample/demo data embedded in the file. Nothing is saved or sent anywhere.
+"Client Studio" is a perfume-manufacturing **client portal + manufacturer dashboard**, built as a single-file interactive prototype: `olfactory-portal.html` (~94 KB, ~478 lines, vanilla JS, no build step, no framework). Two modes: **demo** (sample data embedded in the file, nothing saved) and **cloud** (sign in; data loaded from and saved to Supabase, see below).
+
+- Live site: https://madhavi3010.github.io/client-studio/ (GitHub Pages from `main`)
 
 - Published prototype (Claude artifact): https://claude.ai/artifact/TRecUtj2tjTxFA6oMGdkv4 (version 38 at time of writing)
 - Owner: Madhavi (Chotu). Prefers direct, concise answers and complete, ready-to-use code files (not partial diffs).
@@ -11,6 +13,8 @@
 | File | Purpose |
 |---|---|
 | `olfactory-portal.html` | The whole app. Edit this. |
+| `supabase/*.sql`, `supabase/SETUP.md` | Database schema, security rules, sample data, user setup |
+| `data/sales-upload-template.csv` | Upload template (Perfume, City, Month, Units) |
 | `sample-sales-upload.csv`, `upload-A/B/C-*.csv` | Test uploads (columns: Perfume, City, Units). A boosts sweet notes, B fresh notes, C woody/amber (Oud Noir). |
 | `client-portal.html` | Older earlier version, not in use. |
 
@@ -40,7 +44,14 @@ Role switch in header (`S.role`): `t1/t2/t3` = three client tenants (default `t1
 - Hover on a perfume circle shows a Top/Heart/Base triangle in the tooltip.
 
 ## Upload flow
-`startUp → uprun → upHTML → upsave`. Header matching via `SYN` synonyms (perfume/product/sku, city/region/market, units/qty). Preview + column mapping + "Confirm and save" replaces units for each matched perfume + city. CSV parsed by `csv()`. Safety/validation steps are simulated.
+`startUp → uprun → upHTML → upsave` (cloud: `cloudSave`). Header matching via `SYN` synonyms (perfume/product/sku, city/region/market, units/qty, month/date/period). CSV parsed by `csv()`; Excel by SheetJS (`readXL`, loaded on demand from jsdelivr). Month parsed by `pmonth()` (2026-11, 2026-11-15, 15/11/2026 = dd/mm/yyyy, 11/2026, Nov 2026); no month column = current month. Preview + column mapping + "Confirm and save". Demo: replaces units in memory. Cloud: inserts an `uploads` row, upserts `sales` on (perfume_id, city_id, month), stores the original file in Storage bucket `uploads/<client_id>/`, then reloads.
+
+## Cloud (Supabase, free plan)
+- Project URL `https://lvaxbkhkypvvmkisbsvi.supabase.co`, publishable key in the file (safe for browser code). **Never put the secret key or DB password in this repo.**
+- SQL in `supabase/`: `schema.sql` (tables + Row Level Security + storage bucket + `set_share`), `seed.sql` (generated from the embedded sample data), `add-user.sql`, `002-share-setting.sql` (for projects created before `set_share` existed), `SETUP.md`.
+- Security: client logins see only their `client_id` rows; manufacturer sees all (`is_manufacturer()`, `my_client()` helpers). A trigger blocks sales attached to another client's perfume.
+- App: `authUI()` login overlay (or "View the demo"), `start()` reads `profiles`, `loadCloud()` pages through clients/perfumes/perfume_notes/sales and rebuilds `T`; units shown = **latest month** per perfume + city. Clients with no perfumes are skipped. `ME` = signed-in profile (null in demo). The simulated live feed is off when signed in (`lev()` returns), the sample-upload button is hidden, and client logins can't switch company.
+- Not yet in the cloud: idea requests / inbox (`reqs`, `inbox`) are still in memory only.
 
 ## Theming
 CSS variables on `:root`; `data-ui="maison|sage"` and `data-theme="light|dark"` on `<html>` (four looks). Mode stored in `localStorage` key `cs-mode` (try/catch). Family colours (`FC`) are the Orion palette. Wheel tints come from `mw()` which mixes toward the surface colour (white in light, dark surface in dark). The map canvas reads CSS variables in `mapInit`, so it re-themes on render.
