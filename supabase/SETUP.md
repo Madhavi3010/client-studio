@@ -1,0 +1,28 @@
+# Supabase setup (free plan)
+
+1. **Tables and security:** SQL Editor → New query → paste `schema.sql` → Run.
+2. **Sample data:** new query → paste `seed.sql` → Run.
+3. **Logins:** Authentication → Users → Add user → Create new user (tick *Auto confirm*). Then run the matching part of `add-user.sql` with that email.
+4. Check: Table Editor should show 7 families, 27 notes, 14 cities, 3 clients, 13 perfumes, 182 sales rows.
+
+## Security rules (enforced by the database)
+- A **client** login sees and edits only its own company's perfumes, sales and uploads.
+- A **manufacturer** login sees and manages everything.
+- Notes, families, cities and market demand are readable by any logged-in user; only the manufacturer can change them.
+- A sale can't be attached to another client's perfume.
+
+## Keys
+- The **publishable** key (`sb_publishable_...`) goes in the website code. That's safe.
+- The **secret** key (`sb_secret_...`) and the database password must never be put in code, in this repo, or in chat.
+
+## Upload format
+CSV or Excel, one row per perfume, city and month. Template: `data/sales-upload-template.csv`.
+
+| Column | Example | Also accepted as |
+|---|---|---|
+| Perfume | Oud Noir | Product, SKU, Fragrance |
+| City | Mumbai | Region, Market, Location |
+| Month | 2026-11 | Date, Period (any date in the month) |
+| Units | 120 | Qty, Quantity, Pcs |
+
+Uploading the same perfume + city + month again replaces the old number.
