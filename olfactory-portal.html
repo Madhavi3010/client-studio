@@ -161,7 +161,7 @@ button:active{transform:scale(.97)}
 .adm{margin:22px 0}.adm input[type=text]{font:inherit;color:var(--tx);background:var(--s);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;margin-left:6px;max-width:100%;box-sizing:border-box}
 .adm input[disabled]{opacity:.6}.adm .r{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}.adm .r b{width:56px;font-size:14px}
 .nt.pick{border:1px solid transparent;cursor:pointer;font:inherit;font-size:14px;min-height:34px}.nt.pick[aria-pressed=false]{background:none;border-color:var(--bd);color:var(--mu)}.nt.pick[aria-pressed=true]{background:var(--ac);color:var(--s)}.nt.pick[aria-pressed=true]::before{content:'✓ '}
-.adm td .lnk{background:none;border:0;padding:4px 6px;color:var(--ac);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:auto}
+.adm td .lnk,.ins td .lnk{background:none;border:0;padding:4px 6px;color:var(--ac);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px;min-height:auto}
 .adm td .lnk.del{color:var(--bad)}
 </style>
 </head>
@@ -235,7 +235,7 @@ o=`<h2>Sales by region</h2>${GD('A table of how many units you sold in each city
 <div class="ostats" style="margin:12px 0"><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Total units</p><b style="font:600 24px var(--serif)">${fmt(tot)}</b></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best city</p><b style="font:600 24px var(--serif)">${tc[0][0]}</b><span class="mu" style="font-size:12px"> ${fmt(tc[0][1])} units · ${pc(tc[0][1]/tot)}</span></div><div class="ofloat"><p class="eyebrow" style="margin:0 0 4px">Best family</p><b style="font:600 24px var(--serif)">${fam[0][0]}</b><span class="mu" style="font-size:12px"> ${pc(fam[0][1]/tot)} of sales</span></div></div>
 <h3>Where each family sells</h3>${heat(m)}
 <h3>Best sellers in your top cities</h3><ul class="c cols">${bs.map(x=>`<li><b>${x.r}</b>: ${esc(x.b.n)}, ${fmt(x.u)} units. Notes doing the work: ${esc(x.n)}.</li>`).join('')}</ul>
-<section class="ins" style="margin:18px 0"><h3 style="margin-top:0">Update your numbers</h3><p class="mu">Have newer sales? Upload a CSV or Excel file with the columns <b>perfume, city, month, units</b> (month like 2026-11; if there is no month column, this month is used). We match the columns, show you a preview, and nothing is saved until you confirm. <a href="data/sales-upload-template.csv" download>Download the template</a>.</p><div class="ctl"><input type="file" id="up" accept=".csv,.xlsx,.xls" aria-label="Choose a file">${ME?'':'<button data-a="sample">Load sample upload</button>'}</div><div id="upc">${upHTML()}</div><label class="mu"><input type="checkbox" data-s="share"${t.share?' checked':''}> Share anonymised totals with my manufacturer’s insights</label></section>`}
+<section class="ins" style="margin:18px 0"><h3 style="margin-top:0">Update your numbers</h3><p class="mu">Have newer sales? Upload a CSV or Excel file with the columns <b>perfume, city, month, units</b> (month like 2026-11; if there is no month column, this month is used). We match the columns, show you a preview, and nothing is saved until you confirm. <a href="data/sales-upload-template.csv" download>Download the template</a>.</p><div class="ctl"><input type="file" id="up" accept=".csv,.xlsx,.xls" aria-label="Choose a file">${ME?'':'<button data-a="sample">Load sample upload</button>'}</div><div id="upc">${upHTML()}</div><label class="mu"><input type="checkbox" data-s="share"${t.share?' checked':''}> Share anonymised totals with my manufacturer’s insights</label></section>${ME?uplist(false):''}`}
 if(S.tab==='idea'){const c=ideas(t,j,S.sty);S.last=c;
 const pt=port(t),gp=F.map((f,i)=>[i,MKT[j][i]-pt[i]]).sort((x,y)=>y[1]-x[1]).slice(0,3);
 o=`<h2>Inspiration for your next perfume</h2>${GD('A ready-made perfume idea for the city you choose, built from the scent families that city wants more of than your range offers today.','Pick a city, then pick how strong you want it. The idea and ingredients update instantly.','Like it? Press “Ask our team to develop this” and your manufacturer receives it as a request.')}<div class="ctl"><label>City<select data-s="j">${opt(R,j)}</select></label></div><div class="stg3" role="group" aria-label="Strength">${[['Light','Fresh, airy, subtle'],['Balanced','Everyday wear'],['Heavy','Rich, bold, long-lasting']].map(([x,d])=>`<button data-a="sty" data-k="${x}" aria-pressed="${x===S.sty}">${x}<span>${d}</span></button>`).join('')}</div>
@@ -496,6 +496,7 @@ if(a==='newpf'){ED={isNew:true,client:S.ac,id:nextPid(S.ac),name:'',orig:'',t:[]
 if(a==='editpf'){const p=T[S.ac].p.find(x=>x.id===t.dataset.k);ED={isNew:false,client:S.ac,id:p.id,name:p.n,orig:p.n,t:[...p.t],h:[...p.h],b:[...p.b]};S.msg=''}
 if(a==='cancelpf')ED=null;
 if(a==='edn'){const l=t.dataset.l,k=t.dataset.k,i=ED[l].indexOf(k);i<0?ED[l].push(k):ED[l].splice(i,1)}
+if(a==='dlup'){const x=UPL.find(y=>String(y.id)===t.dataset.k);if(x&&x.file_path){t.disabled=true;SB.storage.from('uploads').createSignedUrl(x.file_path,60,{download:x.file_name||true}).then(r=>{t.disabled=false;if(r.error){S.msg=`<p class="msg"><span class="chip wn">Download failed</span> ${esc(r.error.message)}</p>`;render();return}const l=document.createElement('a');l.href=r.data.signedUrl;l.rel='noopener';document.body.appendChild(l);l.click();l.remove()})}return}
 if(a==='ldusr'){ADM.err='';ADM.users=null}
 if(a==='demo'){$('auth').hidden=true;return}
 if(a==='signin'){authUI();return}
@@ -552,7 +553,7 @@ o+=`<section class="adm"><h3>Clients</h3><div class="tw"><table><tr><th>Name</th
 <div class="ctl" style="align-items:center"><label>New client<input type="text" id="ncn" maxlength="80" placeholder="Company name"></label><button class="pb" data-a="addcl">Add client</button></div></section>`;
 if(cs.length){o+=`<section class="adm"><h3>Perfumes</h3><div class="ctl" style="align-items:center"><label>Client<select data-s="ac">${cs.map(c=>`<option value="${esc(c.id)}"${c.id===ac?' selected':''}>${esc(c.name)}</option>`).join('')}</select></label><button data-a="newpf">+ Add a perfume</button></div>${ED&&ED.client===ac?pform():''}
 ${ps.length?`<div class="tw"><table><tr><th>Name</th><th>ID</th><th>Top</th><th>Heart</th><th>Base</th><th></th></tr>${ps.map(p=>`<tr><td>${esc(p.n)}</td><td class="mu">${esc(p.id)}</td>${['t','h','b'].map(l=>`<td>${p[l].map(esc).join(', ')}</td>`).join('')}<td style="white-space:nowrap"><button class="lnk" data-a="editpf" data-k="${esc(p.id)}">Edit</button><button class="lnk del" data-a="delpf" data-k="${esc(p.id)}">Delete</button></td></tr>`).join('')}</table></div>`:'<p class="mu">No perfumes yet. This client can sign in once it has at least one.</p>'}</section>`}
-o+=`<section class="adm"><h3>Logins</h3><p class="mu">To add a login: in Supabase open <b>Authentication → Users → Add user</b>, enter an email and password, tick <b>Auto Confirm User</b>. It then appears here; choose what it can see. Share the email and password with that person yourself.</p>`;
+o+=`${uplist(true)}<section class="adm"><h3>Logins</h3><p class="mu">To add a login: in Supabase open <b>Authentication → Users → Add user</b>, enter an email and password, tick <b>Auto Confirm User</b>. It then appears here; choose what it can see. Share the email and password with that person yourself.</p>`;
 if(ADM.err)o+=`<div class="bar">Could not load logins: ${esc(ADM.err)}. If this mentions admin_users, run supabase/005-admin.sql in Supabase. <button data-a="ldusr">Try again</button></div>`;
 else if(!ADM.users){o+='<p class="mu">Loading logins…</p>';if(!ADM.loading)setTimeout(loadUsers)}
 else o+=`<div class="tw"><table><tr><th>Email</th><th>Access</th><th>Last signed in</th></tr>${ADM.users.map(u=>{const v=u.role==='manufacturer'?'m':u.role==='client'?'c:'+u.client_id:'none',self=u.email===me;return`<tr><td>${esc(u.email||'')}${self?' <span class="chip">you</span>':''}</td><td><select data-acc="${esc(u.user_id)}"${self?' disabled':''}><option value="none"${v==='none'?' selected':''}>No access</option><option value="m"${v==='m'?' selected':''}>Manufacturer (sees everything)</option>${cs.map(c=>`<option value="c:${esc(c.id)}"${v==='c:'+c.id?' selected':''}>Client: ${esc(c.name)}</option>`).join('')}</select></td><td class="mu">${u.last_sign_in?dt(u.last_sign_in):'Never'}</td></tr>`}).join('')}</table></div>`;
@@ -564,19 +565,28 @@ if(a==='savepf'){const e=ED;if(!e.name.trim()){amsg(false,'Give the perfume a na
 const r=await SB.rpc('admin_save_perfume',{p_new:e.isNew,p_id:e.id.trim(),p_client:e.client,p_name:e.name.trim(),p_top:e.t,p_heart:e.h,p_base:e.b});if(r.error)throw r.error;ED=null;await areload();amsg(true,`${esc(e.name.trim())} was saved.`)}
 if(a==='delpf'){const p=(T[S.ac]||{p:[]}).p.find(x=>x.id===t.dataset.k);if(!p||!confirm(`Delete ${p.n}?\n\nThis also deletes all of its sales numbers. It cannot be undone.`))return;const r=await SB.from('perfumes').delete().eq('id',p.id);if(r.error)throw r.error;if(ED&&ED.id===p.id)ED=null;await areload();amsg(true,`${esc(p.n)} was deleted.`)}}
 catch(e){amsg(false,ferr(e))}finally{t.disabled=false;render()}}
-async function cloudSave(){const u=U,ck=S.role;u.saving=true;upui();
-try{const g={};u.ok.forEach(o=>{const k=o.p.id+'|'+o.j+'|'+o.mo;g[k]=g[k]||{client_id:ck,perfume_id:o.p.id,city_id:o.j,month:o.mo,units:0};g[k].units+=o.u});const rows=Object.values(g);
-const up=await SB.from('uploads').insert({client_id:ck,file_name:u.name,row_count:rows.length,skipped:u.bad.length}).select('id').single();if(up.error)throw up.error;
-rows.forEach(r=>r.upload_id=up.data.id);
+async function cloudSave(){const u=U,ck=S.role;u.saving=true;upui();let uid=null,path=null;
+try{const g={};u.ok.forEach(o=>{const k=o.p.id+'|'+o.j+'|'+o.mo;g[k]=g[k]||{client_id:ck,perfume_id:o.p.id,city_id:o.j,month:o.mo,units:0};g[k].units+=o.u});const rows=Object.values(g),months=[...new Set(rows.map(r=>r.month.slice(0,7)))].sort().join(', ');
+const st=await SB.storage.from('uploads').upload(ck+'/'+Date.now()+'-'+u.name.replace(/[^\w.\-]+/g,'_'),u.file);if(!st.error)path=st.data.path;
+const base={client_id:ck,file_name:u.name,row_count:rows.length,skipped:u.bad.length};
+let up=await SB.from('uploads').insert({...base,file_path:path,months}).select('id').single();
+if(up.error&&/file_path|months|schema cache/i.test(up.error.message))up=await SB.from('uploads').insert(base).select('id').single(); // 006 not run yet
+if(up.error)throw up.error;uid=up.data.id;rows.forEach(r=>r.upload_id=uid);
 for(let i=0;i<rows.length;i+=500){const r=await SB.from('sales').upsert(rows.slice(i,i+500),{onConflict:'perfume_id,city_id,month'});if(r.error)throw r.error}
-const st=await SB.storage.from('uploads').upload(ck+'/'+Date.now()+'-'+u.name.replace(/[^\w.\-]+/g,'_'),u.file);
-await loadCloud();U=null;
+await loadCloud();try{await loadUploads()}catch(e){}U=null;
 S.msg=`<p class="msg"><span class="chip ok">Saved to the cloud</span> ${rows.length} perfume, city and month figures from ${esc(u.name)} were saved.${st.error?' The original file copy was not stored ('+esc(st.error.message)+').':''}</p>`}
-catch(e){u.saving=false;u.err='Could not save: '+(e.message||e)}render()}
+catch(e){u.saving=false;u.err='Could not save: '+(e.message||e);if(uid)await SB.from('uploads').delete().eq('id',uid);if(path)await SB.storage.from('uploads').remove([path])}render()}
+let UPL=[];
+async function loadUploads(){let r=await SB.from('uploads').select('id,client_id,file_name,row_count,skipped,created_at,file_path,months').order('created_at',{ascending:false}).limit(100);
+if(r.error)r=await SB.from('uploads').select('id,client_id,file_name,row_count,skipped,created_at').order('created_at',{ascending:false}).limit(100);if(r.error)throw r.error;UPL=r.data}
+const dtt=s=>new Date(s).toLocaleString([],{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function uplist(all){const rs=all?UPL:UPL.filter(x=>x.client_id===S.role),cn=k=>{const c=ALLC.find(x=>x.id===k);return c?c.name:k};
+return`<section class="${all?'adm':'ins'}" style="margin:18px 0"><h3 style="margin-top:0">${all?'Recent uploads':'Your uploads'}</h3>${rs.length?`<div class="tw"><table><tr><th>Date</th>${all?'<th>Client</th>':''}<th>File</th><th>Months</th><th>Figures saved</th><th>Rows skipped</th><th></th></tr>${rs.map(x=>`<tr><td style="white-space:nowrap">${dtt(x.created_at)}</td>${all?`<td>${esc(cn(x.client_id))}</td>`:''}<td>${esc(x.file_name||'')}</td><td>${esc(x.months||'')}</td><td>${fmt(x.row_count||0)}</td><td>${x.skipped?`<span class="chip wn">${fmt(x.skipped)}</span>`:'0'}</td><td>${x.file_path?`<button class="lnk" data-a="dlup" data-k="${x.id}">Download</button>`:'<span class="mu">No copy</span>'}</td></tr>`).join('')}</table></div>`:'<p class="mu">No uploads yet.</p>'}</section>`}
+
 function authUI(err){const a=$('auth');a.hidden=false;a.innerHTML=`<form id="lgn" novalidate><p class="eyebrow">Client Studio</p><h2>Sign in</h2><p class="mu" style="margin:0">Use the login your manufacturer gave you.</p><label>Email<input type="email" id="ae" autocomplete="username" required></label><label>Password<input type="password" id="ap" autocomplete="current-password" required></label><p class="er" id="aer" role="alert">${esc(err||'')}</p><button class="pb" type="submit" id="asb">Sign in</button><button type="button" class="lk" data-a="demo">View the demo with sample data</button></form>`;$('ae').focus()}
 async function start(user){try{const pr=await SB.from('profiles').select('role,client_id,full_name').eq('user_id',user.id).maybeSingle();if(pr.error)throw pr.error;
 if(!pr.data)throw new Error('This login has no access yet. Ask the manufacturer to link it to your company.');
-ME={...pr.data,email:user.email};await loadCloud();try{await loadIdeas()}catch(e){console.warn('ideas not loaded',e)}
+ME={...pr.data,email:user.email};await loadCloud();try{await loadIdeas()}catch(e){console.warn('ideas not loaded',e)}try{await loadUploads()}catch(e){console.warn('uploads not loaded',e)}
 LIVE=false;FEED=[];RIP=[];U=null;S.role=ME.role==='client'?ME.client_id:'m';S.tab='map';S.pid='';S.msg='';fillRoles();$('auth').hidden=true;render()}
 catch(e){ME=null;try{await SB.auth.signOut()}catch(x){}authUI(e.message||String(e))}}
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.ed;if(k&&ED)ED[k]=e.target.value});

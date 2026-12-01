@@ -269,3 +269,7 @@ revoke execute on function public.admin_save_perfume(boolean, text, text, text, 
 grant execute on function public.admin_users() to authenticated;
 grant execute on function public.admin_set_access(uuid, text, text) to authenticated;
 grant execute on function public.admin_save_perfume(boolean, text, text, text, text[], text[], text[]) to authenticated;
+
+-- ============ Upload history (same as 006-upload-history.sql) ============
+alter table uploads add column if not exists file_path text;
+alter table uploads add column if not exists months text;
